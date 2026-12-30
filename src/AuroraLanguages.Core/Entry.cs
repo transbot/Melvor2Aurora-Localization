@@ -2,7 +2,6 @@ using System;
 using System.Linq;
 using System.Reflection;
 using System.Threading;
-using System.Threading.Tasks;
 using Godot;
 using GamesByMalcs.Melvor2;
 using GamesByMalcs.Melvor2.Settings;
@@ -31,30 +30,19 @@ public sealed class Entry
     public static void Initialize(Action<string> log)
     {
         if (Interlocked.Exchange(ref started, 1) != 0) return;
-        _ = WaitForTree(log);
-    }
-
-    private static async Task WaitForTree(Action<string> log)
-    {
-        for (int i = 0; i < 600; i++)
+        Callable.From(() =>
         {
-            if (Engine.GetMainLoop() is SceneTree tree)
+            try
             {
-                Callable.From(() =>
-                {
-                    try
-                    {
-                        // The full entry may still be waiting for its deferred startup.
-                        if (AppDomain.CurrentDomain.GetAssemblies().Any(Bundled)) return;
-                        new LanguageHost(tree, log).Start();
-                    }
-                    catch (Exception ex) { log($"Language startup failed: {ex}"); }
-                }).CallDeferred();
-                return;
+                // Another entry may still be waiting for its own deferred startup.
+                if (AppDomain.CurrentDomain.GetAssemblies().Any(Bundled)) return;
+                if (Engine.GetMainLoop() is SceneTree tree)
+                    new LanguageHost(tree, log).Start();
+                else
+                    log("Language startup skipped: no scene tree.");
             }
-            await Task.Delay(50).ConfigureAwait(false);
-        }
-        log("Language startup timed out.");
+            catch (Exception ex) { log($"Language startup failed: {ex}"); }
+        }).CallDeferred();
     }
 
     private sealed class LanguageHost(SceneTree tree, Action<string> log)

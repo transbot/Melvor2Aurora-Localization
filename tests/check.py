@@ -43,8 +43,7 @@ if len(sys.argv) > 1:
     files = {f.relative_to(out).as_posix() for f in out.rglob("*") if f.is_file()}
     expected = {
         "AuroraLanguages.Core.dll",
-        "AuroraLanguages.Bootstrapper.dll",
-        "AuroraLanguages.MMLAdapter.dll",
+        "Aurora.Bootstrapper.dll",
         "install.cmd",
         "uninstall.cmd",
         "manage.ps1",
@@ -54,6 +53,17 @@ if len(sys.argv) > 1:
         "media/cover.png",
     }
     assert files == expected, f"unexpected dist files: {files ^ expected}"
+
+    if len(sys.argv) > 2:
+        from zipfile import ZipFile
+        archive = Path(sys.argv[2])
+        assert list(archive.parent.glob("*.zip")) == [archive], "release must contain only the Windows installer"
+        with ZipFile(archive) as z:
+            members = [i for i in z.infolist() if not i.is_dir()]
+            assert len(members) == len(expected)
+            assert {i.filename for i in members} == expected, "incorrect archive manifest"
+            for entry in members:
+                assert z.read(entry) == (out / entry.filename).read_bytes(), entry.filename
 
 if (root / ".git").exists():
     tracked = (

@@ -9,4 +9,19 @@ assert "请选择目录" in script and "Select target" in script
 for name in ["README.md","README.zh-CN.md"]:
     text=(root/name).read_text()
     assert "多语言" in text and "Localization" in text and "100%" not in text
+import re
+legacy = re.compile(r"mml|Melvor\s*Mod\s*Loader", re.I)
+for path in [root/"build.ps1", *root.glob("README*.md"), *root.glob("installer/*"), *root.glob("src/**/*.*")]:
+    if {"obj", "bin"}.intersection(path.parts) or path.suffix not in {".cmd", ".cs", ".csproj", ".md", ".ps1"}:
+        continue
+    assert not legacy.search(path.name + path.read_text(encoding="utf-8-sig")), path
+for path in root.glob("README*.md"):
+    doc=path.read_text(encoding="utf-8")
+    assert "install.cmd" in doc and "uninstall.cmd" in doc and "win64.zip" in doc
+    assert "无需" in doc and "No separate" in doc
+bootstrap = (root / "src/Aurora.Bootstrapper/BootstrapperMain.cs").read_text(encoding="utf-8")
+startup = bootstrap.split("internal static class BootLog",1)[0]
+assert "Dispatcher.SynchronizationContext" in startup and "dispatcher.Post" in startup and "Engine.GetMainLoop" not in startup, "wait for the engine main loop before entering modules"
+entry = (root / "src/AuroraLanguages.Core/Entry.cs").read_text(encoding="utf-8")
+assert "ConfigureAwait(false)" not in entry, "never poll Godot objects on a worker thread"
 print("PASS bilingual release documentation and interactive CMD checks")
