@@ -12,7 +12,7 @@ for name in ["README.md","README.zh-CN.md"]:
 import re
 legacy = re.compile(r"mml|Melvor\s*Mod\s*Loader", re.I)
 for path in [root/"build.ps1", *root.glob("README*.md"), *root.glob("installer/*"), *root.glob("src/**/*.*")]:
-    if {"obj", "bin"}.intersection(path.parts) or path.suffix not in {".cmd", ".cs", ".csproj", ".md", ".ps1"}:
+    if {"obj", "bin"}.intersection(path.relative_to(root).parts) or path.suffix not in {".cmd", ".cs", ".csproj", ".md", ".ps1"}:
         continue
     assert not legacy.search(path.name + path.read_text(encoding="utf-8-sig")), path
 for path in root.glob("README*.md"):

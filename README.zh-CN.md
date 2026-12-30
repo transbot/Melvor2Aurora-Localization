@@ -3,7 +3,7 @@
 # Melvor2Aurora-Localization
 
 **01 / Localization & Plain Prompts · 多语言与简洁提示**
-[English](#english) · [简体中文](#简体中文) · [Downloads / 下载](https://github.com/transbot/Melvor2Aurora-Localization/releases/latest)
+[English](#english) · [简体中文](#简体中文) · [Downloads / 下载](https://github.com/transbot/Melvor2Aurora-Localization/releases/latest) · [Nexus Mods](https://www.nexusmods.com/melvoridle2/mods/147)
 
 ## 简体中文
 
@@ -69,14 +69,15 @@ Native-speaker corrections and game updates come first. Future standalone ideas 
 
 ## Build / 源码构建
 
-Use .NET 10 SDK, PowerShell 7, Python 3 and your own game files. Replace the sample path with your managed directory.
+Use a .NET SDK that targets net10.0, PowerShell 7, Python 3 and your own game files. Replace the sample path with your managed directory. [Rebuild and verify the nine v0.1.1 files](https://github.com/transbot/Melvor2Aurora-Localization/blob/main/docs/verify-v0.1.1.md).
 
-需要 .NET 10 SDK、PowerShell 7、Python 3 和本机游戏文件。请将示例路径替换为本机游戏程序集目录。
+需要支持 net10.0 的 .NET SDK、PowerShell 7、Python 3 和本机游戏文件。请将示例路径替换为本机游戏程序集目录。[重建并核验 v0.1.1 的九个文件](https://github.com/transbot/Melvor2Aurora-Localization/blob/main/docs/verify-v0.1.1.md)。
 
 ```powershell
 pwsh -File ./build.ps1 -ManagedDir "C:\Games\Melvor Idle 2\data_GamesByMalcs.Melvor2_windows_x86_64"
 pwsh -File ./tests/install.ps1
 pwsh -File ./tests/modules.ps1
+python -X utf8 ./tests/test_checkout.py
 ```
 
 The optional `tests/native.ps1` regression starts a Windows .NET export in an isolated folder. It needs a self-contained, save-redirected offline build (`-OfflineManaged`), its original three language files (`-LocaleDir`) and the Godot 4.8 .NET Windows x64 release template (`-Template`). Never point this test at a live installation.

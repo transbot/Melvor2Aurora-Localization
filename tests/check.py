@@ -31,7 +31,7 @@ assert len(chinese_rows) > 1 and all(len(line.split("\t")) == 4 for line in chin
 
 used = set()
 for file in core.rglob("*.cs"):
-    if "obj" in file.parts or "bin" in file.parts:
+    if {"bin", "obj"}.intersection(file.relative_to(core).parts):
         continue
     source = file.read_text(encoding="utf-8")
     used.update(re.findall(r'"((?:plain|scene|language)\.[a-z_]+)"', source))
@@ -77,7 +77,7 @@ if (root / ".git").exists():
     allowed_suffixes = {".md", ".cs", ".csproj", ".props", ".targets", ".tsv", ".ps1", ".cmd", ".py"}
     for name in filter(None, tracked):
         file = root / name
-        assert not any(part in {"artifacts", "dist", "bin", "obj"} for part in file.parts), name
+        assert not {"artifacts", "dist", "bin", "obj"}.intersection(Path(name).parts), name
         assert (
             name in {"media/cover.png", "media/aurora.svg"}
             or file.suffix in allowed_suffixes
