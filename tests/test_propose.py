@@ -63,6 +63,28 @@ class ProposalTests(unittest.TestCase):
             self.submit()
         self.assertFalse(self.calls)
 
+    def test_paginated_community_contributions_do_not_block_a_proposal(self):
+        first="pulls?state=open&base=main&per_page=100"
+        self.state[first]=[{"head":{"repo":{"full_name":"outside/one"},"ref":self.branch}}]*100
+        self.state[first+"&page=2"]=[{"head":{"repo":None,"ref":self.branch}}]
+        self.assertEqual("proposal",self.submit())
+        self.assertEqual(1,len(self.calls))
+
+    def test_older_same_repo_proposal_on_later_page_is_seen(self):
+        first="pulls?state=open&base=main&per_page=100"
+        self.state[first]=[{"head":{"repo":{"full_name":"outside/one"},"ref":"docs"}}]*100
+        self.state[first+"&page=2"]=[{"head":{"repo":{"full_name":propose.REPO},
+                                              "ref":"sync/localization-earlier"}}]
+        with self.assertRaisesRegex(ValueError,"open proposal"): self.submit()
+        self.assertFalse(self.calls)
+
+    def test_code_proposals_get_only_read_checks(self):
+        workflow=(Path(__file__).resolve().parents[1]/".github/workflows/catalogue.yml").read_text(encoding="utf8")
+        self.assertIn("'review/code-*'",workflow.split("pull_request:",1)[0])
+        write=workflow.split("  propose:\n",1)[1]
+        self.assertIn("startsWith(github.ref, 'refs/heads/sync/localization-')",write)
+        self.assertNotIn("review/",write)
+
     def test_permissions_and_trusted_code(self):
         workflow=(Path(__file__).resolve().parents[1]/".github/workflows/catalogue.yml").read_text(encoding="utf8")
         verify,write=workflow.split("  propose:\n")

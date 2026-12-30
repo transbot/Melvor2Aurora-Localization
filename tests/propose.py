@@ -21,11 +21,17 @@ def open_proposal(base, head, branch, request=api):
     previous = request("pulls?state=all&base=main&head=transbot:"+branch)
     if previous and previous[0]["state"] != "open":
         raise ValueError("proposal closed, review its disposition before retrying / 提案已关闭，请先核实原因")
-    others = request("pulls?state=open&base=main&per_page=100")
-    if len(others)>=100 or any((pr["head"]["repo"] or {}).get("full_name")==REPO
-                              and pr["head"]["ref"].startswith(PREFIX) and pr["head"]["ref"]!=branch
-                              for pr in others):
-        raise ValueError("check for another open proposal before retrying / 请先处理其他待审提案")
+    listing = "pulls?state=open&base=main&per_page=100"
+    page = 1
+    while True:
+        others = request(listing if page == 1 else listing + "&page=" + str(page))
+        if any((pr["head"]["repo"] or {}).get("full_name")==REPO
+               and pr["head"]["ref"].startswith(PREFIX) and pr["head"]["ref"]!=branch
+               for pr in others):
+            raise ValueError("check for another open proposal before retrying / 请先处理其他待审提案")
+        if len(others) < 100:
+            break
+        page += 1
     for ref,sha in [("main",base),(branch,head)]:
         if request("git/ref/heads/"+ref)["object"]["sha"] != sha:
             raise ValueError("stale proposal, review the latest changes / 分支已更新，请重新核对")

@@ -53,6 +53,18 @@ try { Confirm-Refusal 'late failure restores file contents' } finally { $hold.Di
 Confirm-Test (!(Test-Path "$game\mods") -and !(Test-Path "$game\data_Aurora.Bootstrapper_windows_x86_64")) 'rollback leaves no created folders'
 Invoke-Install
 Confirm-Test ((Get-Activations) -eq 1) 'valid probe exactly once'
+$link = "$game\data_Aurora.Bootstrapper_windows_x86_64"
+[IO.File]::Delete("$data\$boot")
+[IO.File]::Delete("$data\Aurora.Bootstrapper.deps.json")
+[IO.Directory]::Delete($link)
+Invoke-Install
+Confirm-Test ((Get-Activations) -eq 1 -and (Test-Path "$data\Aurora.Bootstrapper.deps.json") -and
+              (Test-Path $link)) 'repair registered files after game update'
+[IO.Directory]::Delete($link)
+[IO.File]::Delete("$data\$boot")
+Invoke-Install uninstall
+Confirm-Test ((Get-Snapshot) -eq $before) 'clean uninstall without startup files'
+Invoke-Install
 $records = [IO.File]::ReadAllText($registry)
 $entry = @($records -split '\n' | Where-Object { $_ -match '^AuroraProbe=' })[0]
 $bad = [ordered]@{

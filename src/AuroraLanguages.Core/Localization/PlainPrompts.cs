@@ -101,13 +101,22 @@ internal sealed class PlainPrompts
             {
                 // The game sets the texture before it starts the animation. Keep
                 // its choice, animation, timer and RNG untouched.
-                animation.AnimationStarted += _ => Refresh(view);
+                void OnAnimation(StringName name) => Refresh(view);
+                animation.AnimationStarted += OnAnimation;
+                GameTextPatches.OnRelease(animation, () => animation.AnimationStarted -= OnAnimation);
             }
             Refresh(view);
         }
         if (view.IsNodeReady()) Bind();
         else view.Ready += Bind;
-        view.TreeEntered += () => Refresh(view);
+        void OnEntered() => Refresh(view);
+        view.TreeEntered += OnEntered;
+        GameTextPatches.OnRelease(view, () =>
+        {
+            view.Ready -= Bind;
+            view.TreeEntered -= OnEntered;
+            if (view.IsInGroup(Group)) view.RemoveFromGroup(Group);
+        });
     }
 
     private static void Refresh(Node view)

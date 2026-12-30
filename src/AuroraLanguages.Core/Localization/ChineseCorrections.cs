@@ -24,10 +24,7 @@ internal static class ChineseCorrections
         {
             // The item may share a name with a dungeon or a combat passive.
             // Similarly, a Clear button must never replace the weather entry.
-            if (context == "PluralName")
-                resource.AddPluralMessage(key, new[] { message }, context);
-            else
-                resource.AddMessage(key, message);
+            GameTextPatches.Replace(resource, key, message, context);
         }
     }
 }

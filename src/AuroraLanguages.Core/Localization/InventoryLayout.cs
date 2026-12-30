@@ -13,6 +13,13 @@ internal static class InventoryLayout
     {
         var caption = button.GetNodeOrNull<Label>("UnlockedContainer/HBoxContainer/VBoxContainer/HBoxContainer/CategoryName");
         if (caption == null) return;
+        var flags = caption.SizeFlagsHorizontal;
+        var wrap = caption.AutowrapMode;
+        GameTextPatches.OnRelease(caption, () =>
+        {
+            if (caption.SizeFlagsHorizontal == Control.SizeFlags.ExpandFill) caption.SizeFlagsHorizontal = flags;
+            if (caption.AutowrapMode == TextServer.AutowrapMode.WordSmart) caption.AutowrapMode = wrap;
+        });
         caption.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
         caption.AutowrapMode = TextServer.AutowrapMode.WordSmart;
     }
@@ -23,12 +30,20 @@ internal static class InventoryLayout
     {
         if (view.HasMeta(Hook)) return;
         view.SetMeta(Hook, true);
+        bool active = true;
         void Wrap()
         {
-            if (GodotObject.IsInstanceValid(view) && view.IsInsideTree()) apply();
+            if (active && GodotObject.IsInstanceValid(view) && view.IsInsideTree()) apply();
         }
-        if (view.IsNodeReady()) Callable.From(Wrap).CallDeferred();
-        else view.Ready += () => Callable.From(Wrap).CallDeferred();
+        void Schedule() => Callable.From(Wrap).CallDeferred();
+        GameTextPatches.OnRelease(view, () =>
+        {
+            active = false;
+            view.Ready -= Schedule;
+            view.RemoveMeta(Hook);
+        });
+        if (view.IsNodeReady()) Schedule();
+        else view.Ready += Schedule;
     }
 
     private static HFlowContainer Flow(HBoxContainer row, int gap)
@@ -38,7 +53,23 @@ internal static class InventoryLayout
         flow.AddThemeConstantOverride("h_separation", gap);
         flow.AddThemeConstantOverride("v_separation", 4);
         row.AddChild(flow);
+        var positions = items.Select(item => item.GetIndex()).ToArray();
         foreach (var item in items) item.Reparent(flow, false);
+        GameTextPatches.OnRelease(row, () =>
+        {
+            if (!GodotObject.IsInstanceValid(flow) || flow.GetParent() != row ||
+                row.IsQueuedForDeletion() || flow.IsQueuedForDeletion()) return;
+            for (int i = 0; i < items.Length; ++i)
+            {
+                var item = items[i];
+                if (!GodotObject.IsInstanceValid(item) || item.GetParent() != flow) continue;
+                item.Reparent(row, false);
+                row.MoveChild(item, Math.Min(positions[i], row.GetChildCount() - 1));
+            }
+            if (flow.GetChildCount() != 0) return;
+            row.RemoveChild(flow);
+            flow.QueueFree();
+        });
         return flow;
     }
 
@@ -64,6 +95,27 @@ internal static class InventoryLayout
             outer.AnchorRight != 1 || outer.Scale != Vector2.One || row.GetChildCount() != 5) return;
         var inset = body.GetThemeConstant("margin_top");
         var height = outer.OffsetBottom - outer.OffsetTop;
+        var grow = outer.GrowVertical;
+        var oldSize = search.CustomMinimumSize;
+        var flags = search.SizeFlagsHorizontal;
+        void Track(Control control, string key)
+        {
+            bool had = control.HasThemeConstantOverride(key);
+            int old = control.GetThemeConstant(key);
+            GameTextPatches.OnRelease(control, () =>
+            {
+                if (had) control.AddThemeConstantOverride(key, old);
+                else control.RemoveThemeConstantOverride(key);
+            });
+        }
+        Track(outer, "margin_left");
+        Track(outer, "margin_right");
+        Track(body, "margin_top");
+        GameTextPatches.OnRelease(search, () =>
+        {
+            search.CustomMinimumSize = oldSize;
+            search.SizeFlagsHorizontal = flags;
+        });
         outer.GrowVertical = Control.GrowDirection.End;
         outer.AddThemeConstantOverride("margin_left", 4);
         outer.AddThemeConstantOverride("margin_right", 4);
@@ -79,6 +131,11 @@ internal static class InventoryLayout
             if (body.GetThemeConstant("margin_top") != top)
                 body.AddThemeConstantOverride("margin_top", top);
         }
+        GameTextPatches.OnRelease(outer, () =>
+        {
+            outer.Resized -= ReserveSpace;
+            outer.GrowVertical = grow;
+        });
         outer.Resized += ReserveSpace;
         ReserveSpace();
     });

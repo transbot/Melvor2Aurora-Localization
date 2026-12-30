@@ -25,6 +25,8 @@ Prefer Command Prompt? In the extracted folder, run `install.cmd "C:\Games\Melvo
 
 Each Aurora module includes the shared startup component. Install modules in any order, each from its own folder. To update, close the game and run the new package’s `install.cmd`. To remove this module, switch to a built-in language, exit the game and run its `uninstall.cmd`. Other registered modules keep working. The last uninstall removes the shared component. Preferences remain in `mods/aurora_languages/settings.json` under the game’s user data directory.
 
+**Recovery in builds from this source tree.** If Aurora startup files go missing after a game update, close the game and run the installer again from the same complete package. It can restore a missing startup DLL when its fingerprint matches the installation record. If you prefer to remove the module, run the uninstaller. Reinstall any remaining module if prompted. If existing files have changed or the registration is missing, keep the files and check the error before proceeding. The original v0.1.1 download predates this fix.
+
 **Upgrading from 0.1.0?** Remove that version using its original installation method first. If another loader controls game startup, the installer stops without replacing it. Do not delete game files or overwrite `override.cfg` by hand.
 
 ### Compatibility and feedback
@@ -52,6 +54,8 @@ Translations were prepared with AI assistance and may need native-speaker edits.
 ### 更新与卸载
 
 每个 Aurora 模块都自带共享启动组件。各模块分开解压，安装顺序不限。更新时，退出游戏后运行新版的 `install.cmd`。卸载本模块前，请先切回游戏内置语言，退出游戏后运行本模块的 `uninstall.cmd`。其他已登记的模块仍可使用，最后一个模块卸载时会一并移除共享启动组件。游戏用户数据目录中的 `mods/aurora_languages/settings.json` 会保留。
+
+**从本分支构建的安装包支持修复。** 游戏更新后若缺少 Aurora 启动文件，请退出游戏，用当初安装的完整包重新安装。安装程序会核对登记记录，只补回与记录一致的启动 DLL。也可以直接卸载本模块。若提示其他模块仍缺少启动文件，请用保留模块的原安装包重新安装。已有文件被改动或登记记录丢失时，请先保留现场并查看报错。 已发布的 v0.1.1 安装包尚无这项修复。
 
 **从 0.1.0 升级？** 请先按原安装方式卸载旧版。若游戏已由其他加载器启动，安装程序会停止并保留原文件。请勿手动删除游戏文件或覆盖 `override.cfg`。
 

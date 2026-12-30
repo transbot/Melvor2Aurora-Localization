@@ -1,7 +1,7 @@
 name: Catalogue checks / 语言资源检查
 on:
   push:
-    branches: [main, 'sync/**']
+    branches: [main, 'sync/**', 'review/code-*']
   pull_request:
     branches: [main]
   workflow_dispatch:
