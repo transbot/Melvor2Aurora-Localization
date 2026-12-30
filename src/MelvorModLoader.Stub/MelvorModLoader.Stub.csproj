@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>MelvorModLoader</AssemblyName>
+    <RootNamespace>MelvorModLoader</RootNamespace>
+  </PropertyGroup>
+</Project>

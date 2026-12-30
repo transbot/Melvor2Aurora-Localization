@@ -1,0 +1,276 @@
+context	msgid	zh_CN	zh_TW
+default	{Value:0.##%} {Value:cond:<0?Decreased|>=0?Increased} Rock Break chance in {LocalContext.Component.Entity.DisplayName}	在{LocalContext.Component.Entity.DisplayName}中的矿石碎裂几率{Value:cond:<0?减少|>=0?增加} {Value:0.##%;0.##%}	在{LocalContext.Component.Entity.DisplayName}中的礦石碎裂機率{Value:cond:<0?減少|>=0?增加} {Value:0.##%;0.##%}
+default	{Value:0%} {Value:cond:<0?Decreased|>=0?Increased} {LocalContext.Item.DisplayName} chance in {LocalContext.Component.Entity.DisplayName}	在{LocalContext.Component.Entity.DisplayName}中获取{LocalContext.Item.DisplayName}的几率{Value:cond:<0?减少|>=0?增加} {Value:0%;0%}	在{LocalContext.Component.Entity.DisplayName}中獲取{LocalContext.Item.DisplayName}的機率{Value:cond:<0?減少|>=0?增加} {Value:0%;0%}
+default	{Value:0%} {Value:cond:<0?Decreased|>=0?Increased} chance for {LocalContext.Item.DisplayName} from burning Logs	燃烧原木获得 {LocalContext.Item.DisplayName}的几率{Value:cond:<0?减少|>=0?增加} {Value:0%;0%}	燃燒原木獲得 {LocalContext.Item.DisplayName}的機率{Value:cond:<0?減少|>=0?增加} {Value:0%;0%}
+default	{Value:0%} {Value:cond:<0?Decreased|>=0?Increased} Rock Break chance for {LocalContext.Category.DisplayName} in {LocalContext.Component.Entity.DisplayName}	在{LocalContext.Component.Entity.DisplayName}中的{LocalContext.Category.DisplayName}矿石碎裂几率{Value:cond:<0?减少|>=0?增加} {Value:0%;0%}	在{LocalContext.Component.Entity.DisplayName}中的{LocalContext.Category.DisplayName}礦石碎裂機率{Value:cond:<0?減少|>=0?增加} {Value:0%;0%}
+default	{Value:0%} {Value:cond:<0?Decreased|>=0?Increased} Special Item chance in {LocalContext.Component.Entity.DisplayName}	在{LocalContext.Component.Entity.DisplayName}中的特殊物品几率{Value:cond:<0?减少|>=0?增加} {Value:0%;0%}	在{LocalContext.Component.Entity.DisplayName}中的特殊物品機率{Value:cond:<0?減少|>=0?增加} {Value:0%;0%}
+default	{Value:0%} {Value:cond:<0?Decreased|>=0?Increased} maximum hit	最高伤害{Value:cond:<0?减少|>=0?增加} {Value:0%;0%}	傷害上限{Value:cond:<0?減少|>=0?增加} {Value:0%;0%}
+default	{Value:0%} {Value:cond:<0?Decreased|>=0?Increased} resistance	抗性{Value:cond:<0?减少|>=0?增加} {Value:0%;0%}	抗性{Value:cond:<0?減少|>=0?增加} {Value:0%;0%}
+default	{Value:0%} {Value:cond:<0?Decreased|>=0?Increased} Rare Loot chance in {LocalContext.Component.Entity.DisplayName}	在{LocalContext.Component.Entity.DisplayName}中的稀有战利品掉落几率{Value:cond:<0?减少|>=0?增加} {Value:0%;0%}	在{LocalContext.Component.Entity.DisplayName}中的稀有戰利品掉落機率{Value:cond:<0?減少|>=0?增加} {Value:0%;0%}
+default	{Value:0%} {Value:cond:<0?Decreased|>=0?Increased} Currency Loot chance in {LocalContext.Component.Entity.DisplayName}	在{LocalContext.Component.Entity.DisplayName}中获取货币战利品的几率{Value:cond:<0?减少|>=0?增加} {Value:0%;0%}	在{LocalContext.Component.Entity.DisplayName}中獲得貨幣戰利品的機率{Value:cond:<0?減少|>=0?增加} {Value:0%;0%}
+default	{Value:0%} {Value:cond:<0?Decreased|>=0?Increased} Common Loot chance in Thieving	扒窃时获得常规战利品的几率{Value:cond:<0?减少|>=0?增加} {Value:0%;0%}	偷竊時獲得一般戰利品的機率{Value:cond:<0?減少|>=0?增加} {Value:0%;0%}
+default	{Value:0%} {Value:cond:<0?Decreased|>=0?Increased} Output chance in {LocalContext.Component.Entity.DisplayName}	在{LocalContext.Component.Entity.DisplayName}中的产出几率{Value:cond:<0?减少|>=0?增加} {Value:0%;0%}	在{LocalContext.Component.Entity.DisplayName}中的產出機率{Value:cond:<0?減少|>=0?增加} {Value:0%;0%}
+default	{Value:+0.##%;-#.##%} double Ward damage chance	对护盾造成双倍伤害的几率{Value:+0.##%;-#.##%}	對護盾造成雙倍傷害的機率{Value:+0.##%;-#.##%}
+default	{Value:0%} {Value:cond:<0?Decreased|>=0?Increased} Rock Break chance for {LocalContext.Recipe.DisplayName} in {LocalContext.Component.Entity.DisplayName}	在{LocalContext.Component.Entity.DisplayName}中针对{LocalContext.Recipe.DisplayName}的矿石碎裂几率{Value:cond:<0?减少|>=0?增加} {Value:0%;0%}	在{LocalContext.Component.Entity.DisplayName}中針對{LocalContext.Recipe.DisplayName}的礦石碎裂機率{Value:cond:<0?減少|>=0?增加} {Value:0%;0%}
+default	{Value:0%} {Value:cond:<0?Decreased|>=0?Increased} on hit item chance in {LocalContext.Component.Entity.DisplayName}	{LocalContext.Component.Entity.DisplayName}每次行动获得额外物品的概率{Value:cond:<0?降低|>=0?提高} {Value:0%;0%}	{LocalContext.Component.Entity.DisplayName}每次行動獲得額外物品的機率{Value:cond:<0?降低|>=0?提高} {Value:0%;0%}
+default	{Value:+0.00%;-#.##%} on hit item chance in {LocalContext.Component.Entity.DisplayName}	{LocalContext.Component.Entity.DisplayName}每次行动获得额外物品的概率 {Value:+0.00%;-#.##%}	{LocalContext.Component.Entity.DisplayName}每次行動獲得額外物品的機率 {Value:+0.00%;-#.##%}
+default	Yew Bow	紫杉木弓	-
+default	Yew Boomerang	紫杉木回旋镖	-
+default	Maximum Ward	护盾值上限	護盾值上限
+default	Ward	护盾	護盾
+PluralName	Yew Log	紫杉木	-
+PluralName	Yew Tree Seed	紫杉树种子	-
+PluralName	Yew Bow	紫杉木弓	-
+PluralName	Yew Boomerang	紫杉木回旋镖	-
+PluralName	Blackstone Gauntlet	黑石护手	黑石護手
+PluralName	Stinger	毒刺	毒刺
+PluralName	Ward Breaker Potion P1-A	破盾药水P1-A	-
+PluralName	Ward Breaker Potion P2-A	破盾药水P2-A	-
+PluralName	Ward Breaker Potion P2-B	破盾药水P2-B	-
+PluralName	Super Ward Breaker Potion P1-A	超级破盾药水P1-A	-
+PluralName	Super Ward Breaker Potion P2-A	超级破盾药水P2-A	-
+PluralName	Super Ward Breaker Potion P2-B	超级破盾药水P2-B	-
+default	Ward Breaker Potion	破盾药水	-
+default	Super Ward Breaker Potion	超级破盾药水	-
+default	Water	水	水
+default	Yew Tree	紫杉树	-
+default	Yew Bonfire	紫杉树篝火	-
+default	Yew Log	紫杉木	-
+default	Brazier 1	1 号火盆	1 號火盆
+default	Brazier 2	2 号火盆	2 號火盆
+default	Brazier 3	3 号火盆	3 號火盆
+default	Stonehopper Smoke-Out	驱赶石跳兽的烟堆	驅趕石躍獸的煙堆
+default	Ward Breaker Potion P1-A	破盾药水P1-A	-
+default	Ward Breaker Potion P2-A	破盾药水P2-A	-
+default	Ward Breaker Potion P2-B	破盾药水P2-B	-
+default	Super Ward Breaker Potion P1-A	超级破盾药水P1-A	-
+default	Super Ward Breaker Potion P2-A	超级破盾药水P2-A	-
+default	Super Ward Breaker Potion P2-B	超级破盾药水P2-B	-
+default	Prisoner Wagon	囚车	囚車
+default	Yew Tracking Stick	紫杉木追踪杖	-
+default	Yew Animal Whistle	紫杉木兽哨	-
+default	Yew Axe Handle	紫杉木斧柄	-
+default	Yew Pickaxe Handle	紫杉木镐柄	-
+default	Yew Fishing Pole	紫杉木钓竿	-
+default	Input Preservation Chance	不消耗材料的几率	不消耗材料的機率
+default	Progress Conditions:	计入进度的条件：	計入進度的條件：
+default	Clear	清除	清除
+default	Question Platebody	未知胸甲	未知身鎧
+default	[b]First Pet[/b]\n[img=88]res://Assets/Icons/SkillIcon.png[/img] [color=green]+10 XP[/color]	[b]首次抚摸[/b]\n[img=88]res://Assets/Icons/SkillIcon.png[/img] [color=green]+10 经验[/color]	[b]首次撫摸[/b]\n[img=88]res://Assets/Icons/SkillIcon.png[/img] [color=green]+10 經驗[/color]
+default	Wants Pets	想让你摸摸	想讓你摸摸
+default	Required Food	所需饲料	所需飼料
+default	[ul]Keep your animals fed every hour.\nReduces by [color=orange]10%[/color] every hour an animal is not fed :(\nReplenish to [color=orange]100%[/color] when fed :D\nSome animals don't need food (Like Sheep or Cows).\nYour animal won't die at [color=orange]0%[/color] [b]Hunger[/b], but my goodness it will be STARVING.[/ul]	[ul]记得每小时喂一次动物。\n每有一小时没喂食，就降低[color=orange]10%[/color] :(\n喂食后恢复至[color=orange]100%[/color] :D\n有些动物不需要喂食，比如绵羊和奶牛。\n[b]饱食度[/b]降到[color=orange]0%[/color]时，动物不会死，可怜的小家伙却要饿得前胸贴后背了。[/ul]	[ul]記得每小時餵一次動物。\n每有一小時沒餵食，就降低[color=orange]10%[/color] :(\n餵食後恢復至[color=orange]100%[/color] :D\n有些動物不需要餵食，比如綿羊和乳牛。\n[b]飽食度[/b]降到[color=orange]0%[/color]時，動物不會死，可憐的小傢伙卻要餓得前胸貼後背了。[/ul]
+default	Food, Treats & Produce	饲料、零食和产出	飼料、零食和產出
+default	Total Food	饲料总量	飼料總量
+default	No animals are currently consuming Food.	当前没有动物在消耗饲料。	目前沒有動物在消耗飼料。
+default	[color=#FFD16D]Magic Weapons[/color] have [color=#FFD16D]Elements[/color] attached to them which determine what type of [color=aqua]Magic Spells[/color] you can use in Combat.\n\nMonsters may also have an [color=#FFD16D]Element[/color], which can either buff or debuff your character.\n\nBeating an Element grants you with [color=green]+15% Max Hit[/color].\nLosing to an Element debuffs you with [color=orange_red]-15% Max Hit[/color].\n\nThis is only applied to you, and never to the Enemy.	[color=#FFD16D]魔法武器[/color]带有[color=#FFD16D]元素[/color]，决定你在战斗中可以使用哪类[color=aqua]魔法咒语[/color]。\n\n怪物也可能带有[color=#FFD16D]元素[/color]，从而使你的角色获得增益或减益。\n\n你的元素克制敌人时，[color=green]最大伤害 +15%[/color]。\n你的元素被敌人克制时，[color=orange_red]最大伤害 -15%[/color]。\n\n元素克制只影响你的伤害，不影响敌人的伤害。	[color=#FFD16D]魔法武器[/color]帶有[color=#FFD16D]元素[/color]，決定你在戰鬥中可以使用哪類[color=aqua]魔法咒語[/color]。\n\n怪物也可能帶有[color=#FFD16D]元素[/color]，從而使你的角色獲得增益或減益。\n\n你的元素克制敵人時，[color=green]傷害上限 +15%[/color]。\n你的元素被敵人克制時，[color=orange_red]傷害上限 -15%[/color]。\n\n元素克制只會影響你的傷害，不影響敵人的傷害。
+default	[img height=1.25em]res://Assets/Skills/AnimalHusbandry/happiness.png[/img] [b]Happiness[/b] is calculated as the average of these 3 substats:	[img height=1.25em]res://Assets/Skills/AnimalHusbandry/happiness.png[/img] [b]幸福度[/b]由以下三项数值加权计算：	[img height=1.25em]res://Assets/Skills/AnimalHusbandry/happiness.png[/img] [b]幸福度[/b]由以下三項數值加權計算：
+default	Ward:	护盾：	護盾：
+default	No Event Active	当前没有进行中的事件	目前沒有進行中的事件
+default	Enable Auto Slayer	自动切换任务目标	自動切換任務目標
+default	Hold to Placeholder	长按为全部物品保留位置	長按為全部物品保留位置
+default	Hold to Lock	长按全部锁定	長按全部鎖定
+default	Placeholder All	为全部物品保留位置	為全部物品保留位置
+default	Question Animal	未知动物	未知動物
+default	On Hit Rewards	每次命中的产出	每次命中的產出
+default	Have [color=#FFD16D]{MinWardValue}-{MaxWardValue} maximum [img height=1.25em]res://Assets/Items/WardingShield.png[/img] Ward[/color]	[color=#FFD16D]最大[img height=1.25em]res://Assets/Items/WardingShield.png[/img]护盾值为{MinWardValue}-{MaxWardValue}[/color]	[color=#FFD16D]最大[img height=1.25em]res://Assets/Items/WardingShield.png[/img]護盾值為{MinWardValue}-{MaxWardValue}[/color]
+default	Have [color=#FFD16D]{MinWardValue} or higher maximum [img height=1.25em]res://Assets/Items/WardingShield.png[/img] Ward[/color]	[color=#FFD16D]最大[img height=1.25em]res://Assets/Items/WardingShield.png[/img]护盾值为{MinWardValue}或以上[/color]	[color=#FFD16D]最大[img height=1.25em]res://Assets/Items/WardingShield.png[/img]護盾值為{MinWardValue}或以上[/color]
+default	Have [color=#FFD16D]{MaxWardValue} or lower maximum [img height=1.25em]res://Assets/Items/WardingShield.png[/img] Ward[/color]	[color=#FFD16D]最大[img height=1.25em]res://Assets/Items/WardingShield.png[/img]护盾值为{MaxWardValue}或以下[/color]	[color=#FFD16D]最大[img height=1.25em]res://Assets/Items/WardingShield.png[/img]護盾值為{MaxWardValue}或以下[/color]
+default	Have [img height=1.25em]res://Assets/Items/WardingShield.png[/img] [color=#FFD16D]Ward[/color]	拥有[img height=1.25em]res://Assets/Items/WardingShield.png[/img] [color=#FFD16D]护盾值[/color]	擁有[img height=1.25em]res://Assets/Items/WardingShield.png[/img] [color=#FFD16D]護盾值[/color]
+default	Enemy has [color=#FFD16D]{MinWardValue}-{MaxWardValue} maximum [img height=1.25em]res://Assets/Items/WardingShield.png[/img] Ward[/color]	敌人的[color=#FFD16D]最大[img height=1.25em]res://Assets/Items/WardingShield.png[/img]护盾值为{MinWardValue}-{MaxWardValue}[/color]	敵人的[color=#FFD16D]最大[img height=1.25em]res://Assets/Items/WardingShield.png[/img]護盾值為{MinWardValue}-{MaxWardValue}[/color]
+default	Enemy has [color=#FFD16D]{MinWardValue} or higher maximum [img height=1.25em]res://Assets/Items/WardingShield.png[/img] Ward[/color]	敌人的[color=#FFD16D]最大[img height=1.25em]res://Assets/Items/WardingShield.png[/img]护盾值为{MinWardValue}或以上[/color]	敵人的[color=#FFD16D]最大[img height=1.25em]res://Assets/Items/WardingShield.png[/img]護盾值為{MinWardValue}或以上[/color]
+default	Enemy has [color=#FFD16D]{MaxWardValue} or lower maximum [img height=1.25em]res://Assets/Items/WardingShield.png[/img] Ward[/color]	敌人的[color=#FFD16D]最大[img height=1.25em]res://Assets/Items/WardingShield.png[/img]护盾值为{MaxWardValue}或以下[/color]	敵人的[color=#FFD16D]最大[img height=1.25em]res://Assets/Items/WardingShield.png[/img]護盾值為{MaxWardValue}或以下[/color]
+default	Enemy has [img height=1.25em]res://Assets/Items/WardingShield.png[/img] [color=#FFD16D]Ward[/color]	敌人拥有[img height=1.25em]res://Assets/Items/WardingShield.png[/img] [color=#FFD16D]护盾值[/color]	敵人擁有[img height=1.25em]res://Assets/Items/WardingShield.png[/img] [color=#FFD16D]護盾值[/color]
+default	{0:0.##}K	{0:0.##}K	{0:0.##}K
+default	{0:#,0.##}M	{0:#,0.##}M	{0:#,0.##}M
+default	{0:#,0.##}B	{0:#,0.##}B	{0:#,0.##}B
+default	{0:#,0.##}T	{0:#,0.##}T	{0:#,0.##}T
+default	Have [b][color=#{ProgressColor}]{Current:N0} / {Max:N0}[/color][/b] damage be negated by an Enemy's [img height=1em]res://Assets/Items/WardingShield.png[/img] [color=white]Ward[/color]	使敌人的[img height=1em]res://Assets/Items/WardingShield.png[/img] [color=white]护盾值[/color]抵消[b][color=#{ProgressColor}]{Current:N0} / {Max:N0}[/color][/b]点伤害	使敵人的[img height=1em]res://Assets/Items/WardingShield.png[/img] [color=white]護盾值[/color]抵消[b][color=#{ProgressColor}]{Current:N0} / {Max:N0}[/color][/b]點傷害
+default	Have [b][color=#{ProgressColor}]{Current:N0} / {Max:N0}[/color][/b] damage be negated by an Enemy's [img height=1em]res://Assets/Items/WardingShield.png[/img] [color=white]Ward[/color] in [img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b]	在[img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b]中使敌人的[img height=1em]res://Assets/Items/WardingShield.png[/img] [color=white]护盾值[/color]抵消[b][color=#{ProgressColor}]{Current:N0} / {Max:N0}[/color][/b]点伤害	在[img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b]中使敵人的[img height=1em]res://Assets/Items/WardingShield.png[/img] [color=white]護盾值[/color]抵消[b][color=#{ProgressColor}]{Current:N0} / {Max:N0}[/color][/b]點傷害
+default	Slay [b][color=#{ProgressColor}]{Current:N0} / {Max:N0}[/color][/b] [color=#FFD16D]{EnemyName}[/color] using [color=#FFD16D]{PlayerCombatStyleOrStance}[/color] for the entire fight	全程使用[color=#FFD16D]{PlayerCombatStyleOrStance}[/color]，{EnemyName:choose(射箭靶):射毁|击败}[color=#FFD16D]{EnemyName}[/color]  [b][color=#{ProgressColor}]{Current:N0} / {Max:N0}[/color][/b]	全程使用[color=#FFD16D]{PlayerCombatStyleOrStance}[/color]，{EnemyName:choose(射箭靶):射毀|擊敗}[color=#FFD16D]{EnemyName}[/color]  [b][color=#{ProgressColor}]{Current:N0} / {Max:N0}[/color][/b]
+default	Slay [b][color=#{ProgressColor}]{Current:N0} / {Max:N0}[/color][/b] [color=#FFD16D]{EnemyName}[/color] using [color=#FFD16D]{PlayerCombatStyleOrStance}[/color] for the entire fight in [img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b]	[img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b] · 全程使用[color=#FFD16D]{PlayerCombatStyleOrStance}[/color]，{EnemyName:choose(射箭靶):射毁|击败}[color=#FFD16D]{EnemyName}[/color]  [b][color=#{ProgressColor}]{Current:N0} / {Max:N0}[/color][/b]	[img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b] · 全程使用[color=#FFD16D]{PlayerCombatStyleOrStance}[/color]，{EnemyName:choose(射箭靶):射毀|擊敗}[color=#FFD16D]{EnemyName}[/color]  [b][color=#{ProgressColor}]{Current:N0} / {Max:N0}[/color][/b]
+default	Slay [b][color=#{ProgressColor}]{Current:N0} / {Max:N0}[/color][/b] [color=#FFD16D]{EnemyName}[/color]	{EnemyName:choose(射箭靶):射毁|击败}[color=#FFD16D]{EnemyName}[/color]  [b][color=#{ProgressColor}]{Current:N0} / {Max:N0}[/color][/b]	{EnemyName:choose(射箭靶):射毀|擊敗}[color=#FFD16D]{EnemyName}[/color]  [b][color=#{ProgressColor}]{Current:N0} / {Max:N0}[/color][/b]
+default	Slay [b][color=#{ProgressColor}]{Current:N0} / {Max:N0}[/color][/b] [color=#FFD16D]{EnemyName}[/color] in [img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b]	[img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b] · {EnemyName:choose(射箭靶):射毁|击败}[color=#FFD16D]{EnemyName}[/color]  [b][color=#{ProgressColor}]{Current:N0} / {Max:N0}[/color][/b]	[img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b] · {EnemyName:choose(射箭靶):射毀|擊敗}[color=#FFD16D]{EnemyName}[/color]  [b][color=#{ProgressColor}]{Current:N0} / {Max:N0}[/color][/b]
+default	Damage negated by Ward	护盾值抵消的伤害	護盾值抵消的傷害
+default	Have {EnemyName} negate {Current:N0} / {Max:N0} damage with ward in Combat	在战斗中使{EnemyName}的护盾值抵消 {Current:N0} / {Max:N0}点伤害	在戰鬥中使{EnemyName}的護盾值抵消 {Current:N0} / {Max:N0}點傷害
+default	Total Damage Negated by Enemy Ward	敌方护盾值抵消的伤害总量	敵方護盾值抵消的傷害總量
+default	Have {0:N0} / {1:N0} damage negated by enemy ward in Combat	在战斗中使敌方护盾值抵消{0:N0} / {1:N0}点伤害	在戰鬥中使敵方護盾值抵消{0:N0} / {1:N0}點傷害
+default	Total Ward Damage Dealt	对护盾值造成的伤害总量	對護盾值造成的傷害總量
+default	Deal {0:N0} / {1:N0} damage to Ward in Combat	在战斗中累计对护盾值造成{0:N0} / {1:N0}点伤害	在戰鬥中累計對護盾值造成{0:N0} / {1:N0}點傷害
+default	Ward Damage Dealt to	对目标护盾值造成的伤害	對目標護盾值造成的傷害
+default	Deal {Current:N0} / {Max:N0} Ward damage to {EnemyName} in Combat	在战斗中累计对{EnemyName}的护盾值造成{Current:N0} / {Max:N0}点伤害	在戰鬥中累計對{EnemyName}的護盾值造成{Current:N0} / {Max:N0}點傷害
+default	Burn [b][color=#{ProgressColor}]{Current:N0} / {Max:N0}[/color][/b] [img height=1.25em]{RecipeIcon}[/img] [b]{RecipeName}[/b]	{RecipeName:choose(1 号火盆|2 号火盆|3 号火盆|先知熏香|驱赶石跳兽的烟堆):点燃|点燃|点燃|点燃|点燃|燃烧}[img height=1.25em]{RecipeIcon}[/img] [b]{RecipeName}[/b]  [b][color=#{ProgressColor}]{Current:N0} / {Max:N0}[/color][/b]	{RecipeName:choose(1 號火盆|2 號火盆|3 號火盆|先知薰香|驅趕石躍獸的煙堆):點燃|點燃|點燃|點燃|點燃|燃燒}[img height=1.25em]{RecipeIcon}[/img] [b]{RecipeName}[/b]  [b][color=#{ProgressColor}]{Current:N0} / {Max:N0}[/color][/b]
+default	Burn [b][color=#{ProgressColor}]{Current:N0} / {Max:N0}[/color][/b] [img height=1.25em]{RecipeIcon}[/img] [b]{RecipeName}[/b] in [img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b]	[img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b] · {RecipeName:choose(1 号火盆|2 号火盆|3 号火盆|先知熏香|驱赶石跳兽的烟堆):点燃|点燃|点燃|点燃|点燃|燃烧}[img height=1.25em]{RecipeIcon}[/img] [b]{RecipeName}[/b]  [b][color=#{ProgressColor}]{Current:N0} / {Max:N0}[/color][/b]	[img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b] · {RecipeName:choose(1 號火盆|2 號火盆|3 號火盆|先知薰香|驅趕石躍獸的煙堆):點燃|點燃|點燃|點燃|點燃|燃燒}[img height=1.25em]{RecipeIcon}[/img] [b]{RecipeName}[/b]  [b][color=#{ProgressColor}]{Current:N0} / {Max:N0}[/color][/b]
+default	Trap [b][color=#{ProgressColor}]{Current:N0} / {Max:N0}[/color][/b] [b]{AnimalName}[/b]	{AnimalName:choose(囚车):追踪|捕获}[b]{AnimalName}[/b]  [b][color=#{ProgressColor}]{Current:N0} / {Max:N0}[/color][/b]	{AnimalName:choose(囚車):追蹤|捕獲}[b]{AnimalName}[/b]  [b][color=#{ProgressColor}]{Current:N0} / {Max:N0}[/color][/b]
+default	Trap [b][color=#{ProgressColor}]{Current:N0} / {Max:N0}[/color][/b] [b]{AnimalName}[/b] in [img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b]	[img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b] · {AnimalName:choose(囚车):追踪|捕获}[b]{AnimalName}[/b]  [b][color=#{ProgressColor}]{Current:N0} / {Max:N0}[/color][/b]	[img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b] · {AnimalName:choose(囚車):追蹤|捕獲}[b]{AnimalName}[/b]  [b][color=#{ProgressColor}]{Current:N0} / {Max:N0}[/color][/b]
+default	Break [b][color=#{ProgressColor}]{Current:N0} / {Max:N0}[/color][/b] [img height=1.25em]{RecipeIcon}[/img] [b]{RecipeName}[/b]	{RecipeName:choose(碎石堆|寒冰之门):清理|凿开|敲碎}[img height=1.25em]{RecipeIcon}[/img] [b]{RecipeName}[/b]  [b][color=#{ProgressColor}]{Current:N0} / {Max:N0}[/color][/b]	{RecipeName:choose(碎石堆|寒冰之門):清理|鑿開|敲碎}[img height=1.25em]{RecipeIcon}[/img] [b]{RecipeName}[/b]  [b][color=#{ProgressColor}]{Current:N0} / {Max:N0}[/color][/b]
+default	Break [b][color=#{ProgressColor}]{Current:N0} / {Max:N0}[/color][/b] [img height=1.25em]{RecipeIcon}[/img] [b]{RecipeName}[/b] in [img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b]	[img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b] · {RecipeName:choose(碎石堆|寒冰之门):清理|凿开|敲碎}[img height=1.25em]{RecipeIcon}[/img] [b]{RecipeName}[/b]  [b][color=#{ProgressColor}]{Current:N0} / {Max:N0}[/color][/b]	[img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b] · {RecipeName:choose(碎石堆|寒冰之門):清理|鑿開|敲碎}[img height=1.25em]{RecipeIcon}[/img] [b]{RecipeName}[/b]  [b][color=#{ProgressColor}]{Current:N0} / {Max:N0}[/color][/b]
+default	Lifespan Interval (%)	寿命（%）	壽命（%）
+default	Your percent lifespan interval for Animals	按百分比调整寿命	按百分比調整壽命
+default	Lifespan Interval (Flat)	寿命（固定值）	壽命（固定值）
+default	Your flat lifespan interval for Animals	按固定值调整寿命	按固定值調整壽命
+default	Your percent product interval for Animals	按百分比调整产出间隔	按百分比調整產出間隔
+default	Product Interval (Flat)	-	產出間隔（固定值）
+default	Your flat product interval for Animals	按固定值调整产出间隔	按固定值調整產出間隔
+default	Maintenance Interval (%)	围栏损耗间隔（%）	圍欄損耗間隔（%）
+default	Your percent maintenance interval for Enclosures	按百分比调整围栏损耗间隔	按百分比調整圍欄損耗間隔
+default	Maintenance Interval (Flat)	围栏损耗间隔（固定值）	圍欄損耗間隔（固定值）
+default	Your flat maintenance interval for Enclosures	按固定值调整围栏损耗间隔	按固定值調整圍欄損耗間隔
+default	Food Consumption Interval (%)	进食间隔（%）	進食間隔（%）
+default	The percent adjustment to food consumption interval for Animals	按百分比调整进食间隔	按百分比調整進食間隔
+default	Food Consumption Interval (Flat)	进食间隔（固定值）	進食間隔（固定值）
+default	The flat adjustment to food consumption interval for Animals	按固定值调整进食间隔	按固定值調整進食間隔
+default	Food Consumption Quantity (%)	每次进食消耗的饲料量（%）	每次進食消耗的飼料量（%）
+default	The percent adjustment to Animal food consumption quantity	按百分比调整每次进食消耗的饲料量	按百分比調整每次進食消耗的飼料量
+default	Food Consumption Quantity (Flat)	每次进食消耗的饲料量（固定值）	每次進食消耗的飼料量（固定值）
+default	The flat adjustment to Animal food consumption quantity	按固定值调整每次进食消耗的饲料量	按固定值調整每次進食消耗的飼料量
+default	Food Preservation Chance	不消耗饲料的几率	不消耗飼料的機率
+default	The chance for an Animal to not consume food	动物进食时不消耗饲料的几率	動物進食時不消耗飼料的機率
+default	Enclosure Maintenance Skip Chance	围栏免损耗几率	圍欄免損耗機率
+default	The chance for an Enclosure to not degrade	围栏完好度不下降的几率	圍欄完好度不下降的機率
+default	Cannot afford repair	修理所需的资源不足	修理所需的資源不足
+default	Dead in\n{0:numbertime(ms):auto abbr noless:}	剩余寿命\n{0:numbertime(ms):auto abbr noless:}	剩餘壽命\n{0:numbertime(ms):auto abbr noless:}
+default	Maintenance Skip Chance	免损耗几率	免損耗機率
+default	Animal died without pets in {0.Entity.DisplayName}	{0.Entity.DisplayName}中生前从未被抚摸的动物数量	{0.Entity.DisplayName}中生前從未被撫摸的動物數量
+default	Animals that died without being pet	生前从未被抚摸的动物数量	生前從未被撫摸的動物數量
+default	Successfully pickpocket [b][color=#{ProgressColor}]{Current:N0} / {Max:N0}[/color][/b] [b]{TargetName}[/b]	{TargetName:choose(深渊宝库大门):打开|扒窃}[b]{TargetName}[/b]  [b][color=#{ProgressColor}]{Current:N0} / {Max:N0}[/color][/b]	{TargetName:choose(深淵寶庫大門):打開|偷竊}[b]{TargetName}[/b]  [b][color=#{ProgressColor}]{Current:N0} / {Max:N0}[/color][/b]
+default	Successfully pickpocket [b][color=#{ProgressColor}]{Current:N0} / {Max:N0}[/color][/b] [b]{TargetName}[/b] in [img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b]	[img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b] · {TargetName:choose(深渊宝库大门):打开|扒窃}[b]{TargetName}[/b]  [b][color=#{ProgressColor}]{Current:N0} / {Max:N0}[/color][/b]	[img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b] · {TargetName:choose(深淵寶庫大門):打開|偷竊}[b]{TargetName}[/b]  [b][color=#{ProgressColor}]{Current:N0} / {Max:N0}[/color][/b]
+default	Cut [b][color=#{ProgressColor}]{Current:N0} / {Max:N0}[/color][/b] [img height=1.25em]{TreeIcon}[/img] [b]{TreeName}[/b]	{TreeName:choose(木料残骸|要塞城墙|受损的要塞城墙|要塞大门):清理|劈开|劈开|劈开|砍伐}[img height=1.25em]{TreeIcon}[/img] [b]{TreeName}[/b]  [b][color=#{ProgressColor}]{Current:N0} / {Max:N0}[/color][/b]	{TreeName:choose(木料殘骸|要塞城牆|受損的要塞城牆|要塞大門):清理|劈開|劈開|劈開|砍伐}[img height=1.25em]{TreeIcon}[/img] [b]{TreeName}[/b]  [b][color=#{ProgressColor}]{Current:N0} / {Max:N0}[/color][/b]
+default	Cut [b][color=#{ProgressColor}]{Current:N0} / {Max:N0}[/color][/b] [img height=1.25em]{TreeIcon}[/img] [b]{TreeName}[/b] in [img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b]	[img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b] · {TreeName:choose(木料残骸|要塞城墙|受损的要塞城墙|要塞大门):清理|劈开|劈开|劈开|砍伐}[img height=1.25em]{TreeIcon}[/img] [b]{TreeName}[/b]  [b][color=#{ProgressColor}]{Current:N0} / {Max:N0}[/color][/b]	[img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b] · {TreeName:choose(木料殘骸|要塞城牆|受損的要塞城牆|要塞大門):清理|劈開|劈開|劈開|砍伐}[img height=1.25em]{TreeIcon}[/img] [b]{TreeName}[/b]  [b][color=#{ProgressColor}]{Current:N0} / {Max:N0}[/color][/b]
+default	{0} while {1:list:0|, |, and }	当{1:list:0|、|且}时，{0}	當{1:list:0|、|且}時，{0}
+default	[color=#E9DFC1]Reduces [color=#FFD16D]all[/color] damage taken by the percent (%) difference of [color=#FFD16D]Current Ward / Maximum Ward[/color].[/color]\n\n[color=#E9DFC1]Ward is reduced by 1 [color=#FFD16D]per Hit[/color] (Weapon only).[/color]	[color=#E9DFC1]受到的[color=#FFD16D]所有[/color]伤害均按比例减免，减免比例为[color=#FFD16D]当前护盾值/护盾值上限[/color]。[/color]\n\n[color=#E9DFC1]受到武器攻击时，[color=#FFD16D]每被命中一次[/color]，护盾值减少1点。[/color]	[color=#E9DFC1]受到的[color=#FFD16D]所有[/color]傷害均按比例減免，減免比例為[color=#FFD16D]目前護盾值/護盾值上限[/color]。[/color]\n\n[color=#E9DFC1]受到武器攻擊時，[color=#FFD16D]每被命中一次[/color]，護盾值減少1點。[/color]
+default	[color=#E9DFC1]Reduces [color=#FFD16D]all[/color] damage taken by the percent (%) difference of [color=#FFD16D]Current Ward / Maximum Ward[/color] ([color=#26D345]{0:P2}[/color]).[/color]\n\n[color=#E9DFC1]Ward is reduced by 1 [color=#FFD16D]per Hit[/color] (Weapon only).[/color]	[color=#E9DFC1]受到的[color=#FFD16D]所有[/color]伤害均按比例减免，减免比例为[color=#FFD16D]当前护盾值/护盾值上限[/color]（[color=#26D345]{0:P2}[/color]）。[/color]\n\n[color=#E9DFC1]受到武器攻击时，[color=#FFD16D]每被命中一次[/color]，护盾值减少1点。[/color]	[color=#E9DFC1]受到的[color=#FFD16D]所有[/color]傷害均按比例減免，減免比例為[color=#FFD16D]目前護盾值/護盾值上限[/color]（[color=#26D345]{0:P2}[/color]）。[/color]\n\n[color=#E9DFC1]受到武器攻擊時，[color=#FFD16D]每被命中一次[/color]，護盾值減少1點。[/color]
+default	Hopefully Gloob's contacts pull through.	希望格鲁布找的人靠得住。	-
+default	Your head feels fuzzy, as each breath - if you even are still breathing anymore - feels shaky and labored. You've grown far more accustomed to Era's telescope, but it still makes you feel as if something within your very being is shifting after long enough. You can practice astrology without it, but as you've learned through numerous conversations, Era's telescope is special. While Talm's summoning domain is Soul, Era's is knowledge and divination. You can't even begin to imagine what kind of creatures she can bring forth. The smoke and telescope are just two tools that allow her to practice.\n\nAnd now you have done so as well. Similarly to how you felt with the Sightsmoke, you feel as if you raise from the tower and pass through its walls. You grasp for the shingled roof, but your hands pass through it without so much as grazing it. You careen up into the sky, far beyond the tower and up amongst the clouds. Your body rights itself, and you feel yourself slingshot towards the Broken Pass, then turn north, to an inlet in the mountains covered with frost and snow. As you shoot towards a stone door carved into the cliffside, you close your eyes... and end up back on the floor of the tower.\n\nYou are covered in ice, and your teeth chatter violently, but you feel so... so warm.	你脑子里昏昏沉沉，每次呼吸都又费力又不稳，如果你现在还在呼吸的话。你已经渐渐习惯使用艾拉的望远镜，可看得久了，还是会觉得身体深处有什么东西在悄悄变化。不用它也能研习星象学。不过，聊过这么多次，你已经知道，艾拉的望远镜很不一般。塔尔姆的召唤术专攻灵魂，艾拉则擅长知识和占卜。你实在想象不出，她能召唤出什么样的生物。烟雾和望远镜，只是她施展这门法术的两种工具。\n\n如今，你也学着用上了。和吸入视觉之烟时一样，你感觉自己从塔里飘了起来，穿过了墙壁。你伸手想抓住铺着木瓦的屋顶，手却直接穿了过去，连碰都没碰到。你猛地冲上天空，将石塔远远甩在下方，一头扎进云间。身体重新稳住，你感觉自己像被弹弓射了出去，直奔破碎关口，随后转向北方，飞向群山中一处覆满霜雪的凹地。眼看就要撞上崖壁凿出的石门，你闭上眼睛……再睁眼时，人已经回到了石塔的地板上。\n\n你浑身结满了冰，牙齿抖得直打架，却觉得好暖……好暖。	你腦子裡昏昏沉沉，每次呼吸都又費力又不穩，如果你現在還在呼吸的話。你已經漸漸習慣使用艾拉的望遠鏡，可看得久了，還是會覺得身體深處有什麼東西在悄悄變化。不用它也能研習占星術。不過，聊過這麼多次，你已經知道，艾拉的望遠鏡很不一般。塔爾姆的召喚術專攻靈魂，艾拉則擅長知識和占卜。你實在想像不出來，她能召喚出什麼樣的生物。煙霧和望遠鏡，只是她施展這門法術的兩種工具。\n\n如今，你也學著用上了。和吸入視覺之煙時一樣，你感覺自己從塔裡飄了起來，穿過了牆壁。你伸手想抓住鋪著木瓦的屋頂，手卻直接穿了過去，連碰都沒碰到。你猛地衝上天空，將石塔遠遠甩在下方，一頭扎進雲間。身體重新穩住，你感覺自己像被彈弓射了出去，直奔破碎關口，隨後轉向北方，飛向群山中一處覆滿霜雪的凹地。眼看就要撞上崖壁鑿出的石門，你閉上眼睛……再睜眼時，人已經回到了石塔的地板上。\n\n你渾身結滿了冰，牙齒抖得直打架，卻覺得好暖……好暖。
+default	Glass shatters as you break a bottle of wine over the ship's bow. [Companion Name] holds her steady as you jump aboard, cutting the rope loose and gracefully landing on the deck, your momentum carrying the boat out into the water. The sheepish townsfolk of Tidebreak silently watch as you set off, several of them actually tracing marks of good fortune in the air. You're pleasantly surprised.\n\nThe two of you move about the skiff, setting the sail and getting it as ready as you can to sail.	你把一瓶葡萄酒砸在船头，玻璃应声碎裂。[Companion Name]稳住小艇，你跃上船，割断缆绳，利落地落在甲板上。借着这股劲，船身滑进了水里。破浪镇的镇民有些局促，默默看着你们出发。几个人居然还抬起手，在空中画了些祈求好运的符号。这倒让你有些受宠若惊了。\n\n你们在小艇上忙来忙去，升起船帆，把能准备的都准备妥当。	-
+default	You see several dwarves by the wall turn towards you, startled by the arrow whizzing in their direction and your shout. They disappear as the runes in the barrel and several others nearby explode with a burst of magical energy, swallowing them entirely in a flash of white light.\n\nThe whole world heaves upward. [Companion Name] grabs you as you're sent careening out of the alcove and down the tunnel, crashing to the ground with a sickening series of cracks then rolling several meters.\n\nThe two of you stagger towards your feet and rush back inside to see that half the cavity has been reduced to rubble, and many of those attending were killed instantly by the blast. The cleared out section is... far larger than it should be, as a large cavern is revealed by the blast. Soulsmiths adorned with gold trimmed robes and long, black metal weapons begin to flood out from the hole and descend on the Dwarves alongside their dark summoned monsters. \n\nThe sight is horrifyingly similar to that dark night in Azamire.\n\nBehind the cultists is a slug-like monster that pulls itself along the ground on countless sets of arms, pulling itself into the opening with sickening, twitchy movements. The creature is nearly as long as the Stoneglider, and twice as tall. A large black metal vessel protrudes from the beast's back, seemingly fused to it. You watch the device on its back begins to glow as it pulls itself towards the dead dwarves on the ground.\n\nA pulse of dark green light washes over the bombed-out alcove.\n\nThen the dead begin to move again. 	墙边的几个矮人被飞来的箭和你的喊声惊动，转头望向你。下一刻，那只桶和附近几只桶里的符文同时炸开，魔力喷涌而出。白光一闪，他们便被彻底吞没了。\n\n整个世界猛地向上一掀。[Companion Name]一把抓住你，你们一起被抛出洞厅，飞进隧道，重重砸在地上。接连几声脆响令人心惊，你们又滚出了好几米。\n\n你们挣扎着站起来，赶紧冲回洞厅。里面已有一半被炸成废墟，不少宾客当场丧命。爆炸后露出的空间……大得不对劲。原来，岩壁后还藏着一座巨大的洞窟。身穿金边长袍、手持黑色金属长兵器的炼魂师从洞口蜂拥而出，带着他们召唤的黑暗怪物，一同扑向矮人。\n\n这一幕，与阿扎米尔遇袭的那个黑夜像得令人胆寒。\n\n那些邪教徒身后，一头蛞蝓般的怪物正用无数条手臂拖着身体前进，一抽一抽地挤进洞口，看得人直犯恶心。它几乎与石板滑行者一样长，高度却足有两倍。一个巨大的黑色金属容器从它背上凸出，看起来已经与它的身体长在了一起。它朝地上的矮人尸体爬去，背上的装置随之亮起。\n\n一道暗绿色光芒扫过被炸毁的洞厅。\n\n接着，死者又动了起来。	牆邊的幾個矮人被飛來的箭和你的喊聲驚動，轉頭望向你。下一刻，那隻桶和附近幾隻桶裡的符文同時炸開，魔力噴湧而出。白光一閃，他們便被徹底吞沒了。\n\n整個世界猛地向上一掀。[Companion Name]一把抓住你，你們一起被拋出洞廳，飛進隧道，重重砸在地上。接連幾聲脆響令人心驚，你們又滾出了好幾公尺。\n\n你們掙扎著站起來，趕快衝回洞廳。裡面已有一半被炸成廢墟，不少賓客當場喪命。爆炸後露出的空間……大得不對勁。原來，岩壁後還藏著一座巨大的洞窟。身穿金邊長袍、手持黑色金屬長兵器的煉魂師從洞口蜂擁而出，帶著他們召喚的黑暗怪物，一同撲向矮人。\n\n這一幕，與阿札米爾遇襲的那個黑夜像得令人膽寒。\n\n那些邪教徒身後，一頭蛞蝓般的怪物正用無數條手臂拖著身體前進，一抽一抽地擠進洞口，看得人直犯噁心。牠幾乎與石板滑行者一樣長，高度卻足有兩倍。一個巨大的黑色金屬容器從牠背上凸出，看起來已經與牠的身體長在了一起。牠朝地上的矮人屍體爬去，背上的裝置隨之亮起。\n\n一道暗綠色光芒掃過被炸毀的洞廳。\n\n接著，死者又動了起來。
+default	The value of Pests this recipe attracts.\\nAffects final product quantity if not managed.	这种作物的虫害值。\n害虫防治值不足会导致减产。	這種作物的蟲害值。\n害蟲防護值不足會使收成減少。
+default	The value of Disease this recipe attracts.\\nAffects final product quantity if not managed.	这种作物的病害值。\n疾病防治值不足会导致减产。	這種作物的病害值。\n疾病防護值不足會使收成減少。
+default	Your [b]Accuracy Rating[/b] & [b]Evasion Rating[/b] is reduced\\n by [b][color=orange]5%[/color][/b] per Light value below the Darkness value.	光明值低于黑暗值时，[b]精准值[/b]和[b]躲避值[/b]都会下降。\n每相差 1 点，两项各降低 [b][color=orange]5%[/color][/b]。	光明值低於黑暗值時，[b]命中率[/b]和[b]迴避值[/b]都會下降。\n每相差 1 點，兩項各降低 [b][color=orange]5%[/color][/b]。
+default	{Value:+0;-#} Min Hit while using {LocalContext.AttackStance.DisplayName}	-	使用{LocalContext.AttackStance.DisplayName}時的傷害下限{Value:+0;-#}
+default	A few folks begin to crowd around the fire, enjoying the warmth, now all that's left is to wait for Lira's stew. [Burn] X/X [Oak Logs] - [Complete Button]	大家陆续围到火边取暖，就等利拉的炖菜出锅了。[燃烧] X/X [橡木] · [完成]	大家陸續圍到火邊取暖，就等利拉的燉菜上桌了。[燃燒] X/X [橡樹原木] · [完成]
+default	Should be cleaned up enough now. [Talk]	现在应该清理得差不多了。[交谈]	現在應該清理得差不多了。[交談]
+default	I wonder what Clove might find for dinner. [Provide] X/X [Steel Arrows] - [Fletching Tab Link]	不知道克洛夫今晚能找到什么吃的。[交付] X/X [钢制箭矢] · [弓匠]	不知道克洛夫今晚能找到什麼吃的。[交付] X/X [鋼箭矢] · [弓箭製作]
+default	These should do nicely. [Talk]	这些应该可以。[交谈]	這些應該可以。[交談]
+default	This stuff grows worse than most weeds. [Cut] X/X [Ambervine Bush] - [Woodcutting Tab Link]	这东西长得比杂草还快。[砍伐] X/X [琥珀藤丛] · [伐木]	這東西長得比雜草還快。[砍伐] X/X [琥珀藤叢] · [伐木]
+default	Looking a bit better now. [Talk]	现在看起来好多了。[交谈]	現在看起來好多了。[交談]
+default	Hopefully Petal hasn't severely poisoned the ground. [Plant] X/X [Sunflower] - [Farming Tab Link]	希望佩塔没把土壤毒得太厉害。[种植] X/X [向日葵] · [农务]	希望佩塔沒把土壤毒得太厲害。[種植] X/X [向日葵] · [農耕]
+default	Huh, well, I guess the herbalist knows what she's doing. Who'd guess? [Complete Quest Button]	呵，看来这位草药师有两把刷子。谁能想到呢？[完成任务]	呵，看來這位草藥師有兩把刷子。誰能想到呢？[完成任務]
+default	Let's make sure these are sturdy enough to handle... whatever we're fighting. [Provide] X/X [Rune Spear] - [Fletching Tab Link]	不管要对付的是什么……先把矛做结实点吧。[交付] X/X [符文矛] · [弓匠]	不管要對付的是什麼……先把矛做得牢靠些吧。[交付] X/X [符文矛] · [弓箭製作]
+default	These look good, let's get Gol. [Talk]	这些看起来不错，我们去找戈尔吧。[交谈]	這些看起來不錯，我們去找戈爾吧。[交談]
+default	I feel like I'm arming Gol for war, I hope whatever it is goes down quickly. [Provide] X/X [Rune Javelin] - [Fletching Tab Link]	我像是在给戈尔置办打仗的家当。希望这场仗能速战速决。[交付] X/X [符文标枪] · [弓匠]	我簡直像在幫戈爾準備上戰場的裝備。希望這場仗能速戰速決。[交付] X/X [符文標槍] · [弓箭製作]
+default	We'll have a problem if this isn't enough. [Talk]	如果这些不够，我们就麻烦了。[交谈]	如果這些不夠，我們就麻煩了。[交談]
+default	This should be enough to fill a chest or two. [Talk]	这些应该够装一两个箱子了。[交谈]	這些應該夠裝一兩個箱子了。[交談]
+default	This should be everything we need. - [Complete Quest Button]	这些东西应该够了。[完成任务]	這些東西應該夠了。[完成任務]
+default	Let's hope this is plenty. [Talk]	希望这些够了。[交谈]	希望這些夠了。[交談]
+default	Let's see if this stops that vapor. [Insert]	看看这能不能止住雾气。[插入]	看看這能不能止住霧氣。[插入]
+default	Drop off the staves. [Talk]	放下木杖。[交谈]	放下木杖。[交談]
+default	I hope this works...  [Complete Quest Button]	希望这能行得通……[完成任务]	希望這能行得通……[完成任務]
+default	I think I see a clearing up ahead! [Push]	我好像看到前面有片空地！[向前推进]	我好像看到前面有片空地！[繼續前進]
+default	Back into the woods we go. [Talk]	我们回到树林。[交谈]	我們回到樹林。[交談]
+default	I'll let her know I'm about done. [Talk]	我会告诉她，我快弄好了。[交谈]	我會告訴她，我快弄好了。[交談]
+default	I think we're finally ready to put up the barrier. [Complete Quest Button]	我想，我们终于可以布置屏障了。[完成任务]	我想，我們終於可以佈置屏障了。[完成任務]
+default	[Exclusive Content Agility] X/X [Exclusive Content Agility]	[灵巧专属内容] X/X [灵巧专属内容]	[敏捷專屬內容] X/X [敏捷專屬內容]
+default	Do nothing for {0:time:d s auto} / {0:time:d s auto} while Offline	离线空闲时长 {0:time:d s auto} / {1:time:d s auto}	離線閒置時間 {0:time:d s auto} / {1:time:d s auto}
+default	Progress the game for {0:time:d s auto} / {0:time:d s auto} while Offline	离线游戏时长 {0:time:d s auto} / {1:time:d s auto}	離線遊戲時間 {0:time:d s auto} / {1:time:d s auto}
+default	Train skills for {0:time:d s auto} / {0:time:d s auto} while Offline	离线技能训练时长 {0:time:d s auto} / {1:time:d s auto}	離線技能訓練時間 {0:time:d s auto} / {1:time:d s auto}
+default	Do nothing for {0:time:d s auto} / {0:time:d s auto} while Online	在线空闲时长 {0:time:d s auto} / {1:time:d s auto}	線上閒置時間 {0:time:d s auto} / {1:time:d s auto}
+default	Play the game for {0:time:d s auto} / {0:time:d s auto} while Online	在线游戏时长 {0:time:d s auto} / {1:time:d s auto}	線上遊戲時間 {0:time:d s auto} / {1:time:d s auto}
+default	Train skills for {0:time:d s auto} / {0:time:d s auto} while Online	在线技能训练时长 {0:time:d s auto} / {1:time:d s auto}	線上技能訓練時間 {0:time:d s auto} / {1:time:d s auto}
+default	Do nothing for {0:time:d s auto} / {0:time:d s auto}	累计空闲时长 {0:time:d s auto} / {1:time:d s auto}	累計閒置時間 {0:time:d s auto} / {1:time:d s auto}
+default	Play the game for {0:time:d s auto} / {0:time:d s auto}	累计游戏时长 {0:time:d s auto} / {1:time:d s auto}	累計遊戲時間 {0:time:d s auto} / {1:time:d s auto}
+default	Train skills for {0:time:d s auto} / {0:time:d s auto}	累计技能训练时长 {0:time:d s auto} / {1:time:d s auto}	累計技能訓練時間 {0:time:d s auto} / {1:time:d s auto}
+default	Stinging Nest - Area Effect Removal	刺痛之巢 - 区域效果抵消	-
+default	Toxic Bog - Area Effect Removal	剧毒泥沼 - 区域效果抵消	-
+default	Dragon's Pass - Area Effect Removal	巨龙关口 - 区域效果抵消	-
+default	We'll be fineeee, I'm sure of it. 50 gold say we make it back down there and back without a problem.	放心啦，肯定没事。我赌50枚金币，咱们再下去一趟，照样能平平安安地回来。	放心啦，一定沒事。我賭50枚金幣，咱們再下去一趟，照樣能平平安安地回來。
+default	Use [b][color=#{ProgressColor}]{Current:N0} / {Max:N0}[/color][/b] [img height=1.25em]ItemIcon}[/img] [b]{ItemName}[/b] in [img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b]	在[img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b]中使用[img height=1.25em]{ItemIcon}[/img] [b]{ItemName}[/b]（[b][color=#{ProgressColor}]{Current:N0} / {Max:N0}[/color][/b]）	在[img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b]中使用[img height=1.25em]{ItemIcon}[/img] [b]{ItemName}[/b]（[b][color=#{ProgressColor}]{Current:N0} / {Max:N0}[/color][/b]）
+default	Use [b][color=#{ProgressColor}]{Current:N0} / {Max:N0}[/color][/b] [img height=1.25em]AmmoTypeIcon}[/img] [b]{AmmoTypeName}[/b] in [img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b]	在[img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b]中使用[img height=1.25em]{AmmoTypeIcon}[/img] [b]{AmmoTypeName}[/b]（[b][color=#{ProgressColor}]{Current:N0} / {Max:N0}[/color][/b]）	在[img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b]中使用[img height=1.25em]{AmmoTypeIcon}[/img] [b]{AmmoTypeName}[/b]（[b][color=#{ProgressColor}]{Current:N0} / {Max:N0}[/color][/b]）
+default	Study [img height=1.25em]ConstellationIcon}[/img] [b]{ConstellationName}[/b] [b][color=#{ProgressColor}]{Current:N0} / {Max:N0}[/color][/b] times	研究[img height=1.25em]{ConstellationIcon}[/img] [b]{ConstellationName}[/b]（[b][color=#{ProgressColor}]{Current:N0} / {Max:N0}[/color][/b]次）	研究[img height=1.25em]{ConstellationIcon}[/img] [b]{ConstellationName}[/b]（[b][color=#{ProgressColor}]{Current:N0} / {Max:N0}[/color][/b]次）
+default	Study [img height=1.25em]ConstellationIcon}[/img] [b]{ConstellationName}[/b] [b][color=#{ProgressColor}]{Current:N0} / {Max:N0}[/color][/b] times in [img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b]	在[img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b]中研究[img height=1.25em]{ConstellationIcon}[/img] [b]{ConstellationName}[/b]（[b][color=#{ProgressColor}]{Current:N0} / {Max:N0}[/color][/b]次）	在[img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b]中研究[img height=1.25em]{ConstellationIcon}[/img] [b]{ConstellationName}[/b]（[b][color=#{ProgressColor}]{Current:N0} / {Max:N0}[/color][/b]次）
+default	We've seen a few displays of... less proper ettique, but you all seem to take such pride in your craftsdwarfship, I almost find it hard to believe the Nalidasi don't treat food the same.	我们是见过你们吃饭时……不怎么讲究。不过，你们纳里达西人那么看重自己的手艺，我还以为做饭也不会含糊呢。	我們是見過你們吃飯時……不怎麼講究。不過，你們納里達西人那麼看重自己的手藝，我還以為做飯也不會含糊呢。
+default	King Oyadazminis and the Archivist move with purpose through the ruined market district of Koganusan, handing out food to those who lost their homes and businesses, comforting others, and lending a hand where they can. Though it's a small comfort to those figuring out how to go on, it's still more than enough to get some following in their footsteps if they're able. The pair catch your eye and rush over after excusing themselves from a small group of young dwarves.	奥亚达兹米尼斯国王和典藏官正忙着在科加努桑受灾的集市区奔走。他们给失去住所和店铺的人分发食物，安慰惊魂未定的民众，哪里需要，就去哪里搭把手。对那些连往后日子该怎么过都不知道的人来说，这些或许还远远不够。但看见他们忙前忙后，一些尚有余力的民众也跟着行动起来。两人看见你们，便向身旁的几个矮人孩子告辞，快步走了过来。	奧亞達茲米尼斯國王和典藏官正忙著在科加努桑受災的市集區奔走。他們給失去住所和店鋪的人分發食物，安慰驚魂未定的民眾，哪裡需要，就去哪裡搭把手。對那些連往後日子該怎麼過都不知道的人來說，這些或許還遠遠不夠。但看見他們忙前忙後，一些尚有餘力的民眾也跟著行動起來。兩人看見你們，便向身旁的幾個矮人孩子告辭，快步走了過來。
+PluralName	Rune Boots (u)	符文靴（已升级）	符文靴（已升級）
+default	Copper Pickaxe	铜镐	-
+default	Copper Pickaxe Head	-	銅十字鎬頭
+default	Iron Pickaxe	铁镐	-
+default	Iron Pickaxe Head	-	鐵十字鎬頭
+default	Steel Pickaxe	钢镐	-
+default	Steel Pickaxe Head	-	鋼十字鎬頭
+default	Mithril Pickaxe	秘银镐	-
+default	Mithril Pickaxe Head	-	秘銀十字鎬頭
+default	Adamant Pickaxe	精金镐	-
+default	Adamant Pickaxe Head	-	精金十字鎬頭
+default	Rune Pickaxe	符文镐	-
+default	Rune Pickaxe Head	-	符文十字鎬頭
+default	Dawnsteel Pickaxe	黎明钢镐	-
+default	Dawnsteel Pickaxe Head	-	黎明鋼十字鎬頭
+default	Dragon Pickaxe	龙岩镐	-
+default	Dragon Pickaxe Head	-	火龍十字鎬頭
+default	Starblighted	星蚀侵染	星蝕侵染
+default	Starblight	星蚀	星蝕
+default	Power	远射之力	遠射之力
+default	Elusion	闪避	閃避
+default	Guidance	指引	指引
+default	Stoic	坚忍	堅忍
+default	This will delete the save from Local & Cloud.	本机和云端的这份存档都会被删除。	這份存檔會同時從本機和雲端刪除。
+default	Apply [effectIcon/] {0}	为目标附加[effectIcon/] {0}	為目標附加[effectIcon/] {0}
+default	Inflict [effectIcon/] {0}	对目标施加[effectIcon/] {0}	對目標施加[effectIcon/] {0}
+default	{0:P0} chance to apply [effectIcon/] {1}	有{0:P0}几率为目标附加[effectIcon/] {1}	有{0:P0}機率為目標附加[effectIcon/] {1}
+default	{0:P0} chance to inflict [effectIcon/] {1}	有{0:P0}几率对目标施加[effectIcon/] {1}	有{0:P0}機率對目標施加[effectIcon/] {1}
+default	Apply {0:N0} stack of [effectIcon/] {1}	为目标附加{0:N0}层[effectIcon/] {1}	為目標附加{0:N0}層[effectIcon/] {1}
+default	Inflict {0:N0} stack of [effectIcon/] {1}	对目标施加{0:N0}层[effectIcon/] {1}	對目標施加{0:N0}層[effectIcon/] {1}
+default	{0:P0} chance to apply {1:N0} stack of [effectIcon/] {2}	有{0:P0}几率为目标附加{1:N0}层[effectIcon/] {2}	有{0:P0}機率為目標附加{1:N0}層[effectIcon/] {2}
+default	{0:P0} chance to inflict {1:N0} stack of [effectIcon/] {2}	有{0:P0}几率对目标施加{1:N0}层[effectIcon/] {2}	有{0:P0}機率對目標施加{1:N0}層[effectIcon/] {2}
+default	Apply [effectIcon/] {0} for {1:N0} turn	为目标附加[effectIcon/] {0}，持续{1:N0}回合	為目標附加[effectIcon/] {0}，持續{1:N0}回合
+default	Inflict [effectIcon/] {0} for {1:N0} turn	对目标施加[effectIcon/] {0}，持续{1:N0}回合	對目標施加[effectIcon/] {0}，持續{1:N0}回合
+default	{0:P0} chance to apply [effectIcon/] {1} for {2:N0} turn	有{0:P0}几率为目标附加[effectIcon/] {1}，持续{2:N0}回合	有{0:P0}機率為目標附加[effectIcon/] {1}，持續{2:N0}回合
+default	{0:P0} chance to inflict [effectIcon/] {1} for {2:N0} turn	有{0:P0}几率对目标施加[effectIcon/] {1}，持续{2:N0}回合	有{0:P0}機率對目標施加[effectIcon/] {1}，持續{2:N0}回合
+default	Apply {0:N0}-{1:N0} stacks of [effectIcon/] {2} for {3:N0} turn	为目标附加{0:N0}–{1:N0}层[effectIcon/] {2}，持续{3:N0}回合	為目標附加{0:N0}–{1:N0}層[effectIcon/] {2}，持續{3:N0}回合
+default	Inflict {0:N0}-{1:N0} stacks of [effectIcon/] {2} for {3:N0} turn	对目标施加{0:N0}–{1:N0}层[effectIcon/] {2}，持续{3:N0}回合	對目標施加{0:N0}–{1:N0}層[effectIcon/] {2}，持續{3:N0}回合
+default	{0:P0} chance to apply {1:N0}-{2:N0} stacks of [effectIcon/] {3} for {4:N0} turn	有{0:P0}几率为目标附加{1:N0}–{2:N0}层[effectIcon/] {3}，持续{4:N0}回合	有{0:P0}機率為目標附加{1:N0}–{2:N0}層[effectIcon/] {3}，持續{4:N0}回合
+default	{0:P0} chance to inflict {1:N0}-{2:N0} stacks of [effectIcon/] {3} for {4:N0} turn	有{0:P0}几率对目标施加{1:N0}–{2:N0}层[effectIcon/] {3}，持续{4:N0}回合	有{0:P0}機率對目標施加{1:N0}–{2:N0}層[effectIcon/] {3}，持續{4:N0}回合
+default	Apply [effectIcon/] {0} for {1:N0} attack	为目标附加[effectIcon/] {0}，持续{1:N0}次攻击	為目標附加[effectIcon/] {0}，持續{1:N0}次攻擊
+default	Inflict [effectIcon/] {0} for {1:N0} attack	对目标施加[effectIcon/] {0}，持续{1:N0}次攻击	對目標施加[effectIcon/] {0}，持續{1:N0}次攻擊
+default	{0:P0} chance to apply [effectIcon/] {1} for {2:N0} attack	有{0:P0}几率为目标附加[effectIcon/] {1}，持续{2:N0}次攻击	有{0:P0}機率為目標附加[effectIcon/] {1}，持續{2:N0}次攻擊
+default	{0:P0} chance to inflict [effectIcon/] {1} for {2:N0} attack	有{0:P0}几率对目标施加[effectIcon/] {1}，持续{2:N0}次攻击	有{0:P0}機率對目標施加[effectIcon/] {1}，持續{2:N0}次攻擊
+default	Costs to Start / Repeat Course:	每次开跑的消耗（含重跑）：	每次起跑的消耗（含重跑）：
+default	Creating Until:	停止制作的条件：	停止製作的條件：
+default	{0:N0} times, {1:N2}s	{0:N0}次，{1:N2}s	{0:N0}次，{1:N2}s
+default	(Cycle Loadouts with [color=#FFD16D]{0}[/color])	（按[color=#FFD16D]{0}[/color]切换配装）	（按[color=#FFD16D]{0}[/color]切換配裝）
+default	Loadout 1	配装 1	配裝 1
+default	Loadout 2	配装 2	配裝 2
+default	Loadout 3	配装 3	配裝 3
+default	Loadout 4	配装 4	配裝 4
+default	Create Leather-based armour for use in Ranged Combat.	制作远程战斗用的皮甲。	製作遠程戰鬥用的皮甲。
+default	Clears this Plot by removing the Planted Product and Compost.\nThis action will [b]not[/b] refund any Items.	清空这块田地，移除作物和肥料。\n此操作[b]不会[/b]返还任何物品。	清空這塊田地，移除作物和堆肥。\n此操作[b]不會[/b]退還任何物品。
+default	[color=#FFD16D]Equip [u]Food[/u][/color] to automatically restore Health when it falls below a set threshold, helping you survive longer battles.\n\nMore information is contained by hovering over the [color=#FFD16D]Auto Eat icon on your Health Bar[/color].	[color=#FFD16D]装备[u]食物[/u][/color]后，生命值降至阈值或以下时会自动进食回血，让你在战斗中坚持得更久。\n\n将鼠标移到[color=#FFD16D]生命条上的自动进食图标[/color]上，即可查看详情。	[color=#FFD16D]裝備[u]食物[/u][/color]後，生命值降至門檻或以下時會自動進食回血，讓你在戰鬥中撐得更久。\n\n將滑鼠移到[color=#FFD16D]生命條上的自動進食圖示[/color]上，即可查看詳情。
+default	Chance for the rock to shatter upon breaking, providing 2x experience and 3x products	击碎矿石时有几率触发“破碎”，获得2倍经验和3倍主要产物。	擊碎礦石時有機率觸發「破碎」，獲得2倍經驗和3倍主要產物。
+default	Shatter grants +200% Bonus Product Quantity and +100% Bonus Skill XP	触发破碎时，主要产物数量+200%，技能经验+100%。	觸發破碎時，主要產物數量+200%，技能經驗值+100%。
+default	{Value:+0.##%;-#.##%} chance for a rock to Shatter in {LocalContext.Component.Entity.DisplayName} when it breaks	{LocalContext.Component.Entity.DisplayName}：击碎矿石时触发破碎的几率{Value:+0.##%;-#.##%}	{LocalContext.Component.Entity.DisplayName}：擊碎礦石時觸發破碎的機率{Value:+0.##%;-#.##%}
+default	Well, I'm quite over it all, myself. No one here seems to care much about pulling up ten corpses for every half rusted spoon they can dredge out of the ocean.	我啊，早就受够这些破事了。每从海里捞上来一把锈了一半的勺子，就得捞上来十具尸体。这儿的人倒好，谁都不当回事。	我啊，早就受夠這些破事了。每從海裡撈起一把鏽了一半的湯匙，就得撈上來十具屍體。這裡的人倒好，誰都不當一回事。
+default	...None of you will live to regret this.	……你们谁也活不到后悔的那一刻。	……你們誰也活不到後悔的那一刻。
+default	I told you that when you saved me from that group days ago!	几天前你从那帮人手里救下我的时候，我就告诉你了！	幾天前你從那幫人手裡救下我的時候，我就告訴你了！
+default	Gain [img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b] [b][color=#{ProgressColor}]{Current:N0} / {Max:N0}[/color][/b] times	获得[img height=1.25em]{EffectIcon}[/img] [b]{EffectName}[/b] [b][color=#{ProgressColor}]{Current:N0} / {Max:N0}[/color][/b]次	獲得[img height=1.25em]{EffectIcon}[/img] [b]{EffectName}[/b] [b][color=#{ProgressColor}]{Current:N0} / {Max:N0}[/color][/b]次
+default	Gain [img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b] [b][color=#{ProgressColor}]{Current:N0} / {Max:N0}[/color][/b] times in [img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b]	在[img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b]中获得[img height=1.25em]{EffectIcon}[/img] [b]{EffectName}[/b] [b][color=#{ProgressColor}]{Current:N0} / {Max:N0}[/color][/b]次	在[img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b]中獲得[img height=1.25em]{EffectIcon}[/img] [b]{EffectName}[/b] [b][color=#{ProgressColor}]{Current:N0} / {Max:N0}[/color][/b]次
+default	Evasive	闪避	-
+default	Smoke Body	烟雾之躯	煙霧之軀
+default	Chilled	寒冷	寒冷
+default	Blinded	目盲	目盲
+default	Acid Burn	酸液灼伤	酸液灼傷
+default	Acid Burns	酸蚀	酸蝕
+default	Drowsy	困倦	睏倦
+default	Discover rare events, such as Meteor Showers and Falling Stars, to unlock or access  additional content throughout the game.	发现陨石雨、星落等稀有事件，解锁更多游戏内容。	發現隕石雨、星落等稀有事件，解鎖更多遊戲內容。
+default	Unlocks the [color=#FFD16D]Smelting -> Star Forge[/color] in Smithing, allowing to you create Alloy Bars such as Ironsteel or Dragonrune	解锁锻造中的[color=#FFD16D]冶炼 → 星辰锻造[/color]，可制作钢铁锭、龙符文锭等合金锭。	解鎖鍛造中的[color=#FFD16D]冶煉 → 星辰鍛造[/color]，可製作鋼鐵磚、龍符文磚等合金磚。
+default	Auto Compost must be disabled to use.	请先关闭“自动施肥”。	請先關閉「自動施肥」。
+default	Automate Planting, Harvesting, Watering and Composting to manage your Crops automatically.\n\nAutomation consumes Wine to operate.	可以自动种植、收获、浇水和施肥。\n\n自动操作会消耗葡萄酒。	可以自動種植、收穫、澆水和施肥。\n\n自動操作會消耗葡萄酒。
+default	Achieve [b]Level {Level:N0}[/b] for at least [b]{Count}[/b] Techniques in Agility	将至少[b]{Count}[/b]项灵巧技巧提升至[b]{Level:N0}级[/b]	將至少[b]{Count}[/b]項敏捷技巧提升至[b]{Level:N0}級[/b]
+default	Get a Task from a Slayer Master to start training Slayer	向屠杀者大师领取任务，即可训练屠杀者技能	向殺戮者大師領取任務，即可訓練殺戮者技能
+default	Used to pay Farmhands for Farming Automation.	农场帮工执行自动操作时会消耗葡萄酒。	農場幫工執行自動操作時會消耗葡萄酒。
+default	Hire a Farmhand I that unlocks automations for all Farming actions with a [b]Farming Level requirement less than [color=orange]30[/color][/b]. Requires Wine as payment for their services.	农场帮工I可代你完成[b]所需农务等级低于[color=orange]30[/color]级[/b]的工作。自动操作会消耗葡萄酒。	農場幫工I可代你完成[b]所需農耕等級低於[color=orange]30[/color]級[/b]的工作。自動操作會消耗葡萄酒。
+default	Hire a Farmhand II that unlocks automations for all Farming actions with a [b]Farming Level requirement less than [color=orange]50[/color][/b]. Requires Wine as payment for their services.	农场帮工II可代你完成[b]所需农务等级低于[color=orange]50[/color]级[/b]的工作。自动操作会消耗葡萄酒。	農場幫工II可代你完成[b]所需農耕等級低於[color=orange]50[/color]級[/b]的工作。自動操作會消耗葡萄酒。
+default	Hire a Farmhand III that unlocks automations for all Farming actions with a [b]Farming Level requirement less than [color=orange]80[/color][/b]. Requires Wine as payment for their services.	农场帮工III可代你完成[b]所需农务等级低于[color=orange]80[/color]级[/b]的工作。自动操作会消耗葡萄酒。	農場幫工III可代你完成[b]所需農耕等級低於[color=orange]80[/color]級[/b]的工作。自動操作會消耗葡萄酒。
+default	Hire a Farmhand IV that unlocks automations for all Farming actions with a [b]Farming Level requirement less than [color=orange]99[/color][/b]. Requires Wine as payment for their services.	农场帮工IV可代你完成[b]所需农务等级低于[color=orange]99[/color]级[/b]的工作。自动操作会消耗葡萄酒。	農場幫工IV可代你完成[b]所需農耕等級低於[color=orange]99[/color]級[/b]的工作。自動操作會消耗葡萄酒。
+PluralName	Wine	葡萄酒	葡萄酒
+default	Wine	葡萄酒	葡萄酒
+default	After a bit of shuteye, the rest of the trip is... uneventful in a positive way. You pass by the eastern gate to the Broken Pass and tell them how you've dealt with the Stonehoppers and show them proof, to which the guards are both impressed and thankful, and promise to let those at the Sleeping Stone know.\n\nYou pass by a few villages along the rest of the Heartroad, many of them clearly prospering due to their proximity to the capital. As you pass over the Bridge of Kings, you see the grand gates of Melvor before you, with a long trail of people waiting to be let inside.\n\nThrough talking with the crowd and a few guards who do their best to keep the peace, it sounds like the city has been under a light lockdown to new travellers because of an influx of smuggled goods. Only those bearing visitor passes or proof of citizenship are allowed entry. These visitor passes are sold for... rather exorbitant amounts.\n\nA group of pompous aristocrats wave their passes and bottles of wine about flamboyantly and shuffle along the pathway. They let out strings of taunts and insults as they walk past the line of those looking to be let into the capital. You and [Companion Name] look to one another with wry smiles.	睡了一会后，接下来的旅程……平静顺利。你们经过破碎关口的东门，告诉守卫说你们解决了石跳兽，还拿出了证明。他们既惊叹又感激，承诺会通知沉睡之石那边的人。\n\n沿着心路继续走，你们经过了几个村庄。因为靠近都城，许多村庄都很繁华。跨过“国王大桥”，你看到了梅尔沃的大门。门口排着长队，都是等待进去的人。\n\n你跟那群人还有努力维持秩序的几名守卫聊了一下，听说因为流入了大量的走私货，这座城市已经封锁了，限制外来者进入。只有持访客通行证或公民身份证明，才能进去。访客通行证的价格……高得离谱。\n\n一群自大的贵族挥着通行证和葡萄酒瓶，十分张扬。他们经过排队等待进城的人群，嘴里一直在嘲讽和羞辱。你和[Companion Name]互相看了看，无奈地笑了。	睡了一會後，接下來的旅程……平靜順利。你們經過破碎關口的東門，告訴守衛說你們解決了石躍獸，還拿出了證明。他們既驚嘆又感激，承諾會通知沉睡之石那邊的人。\n\n沿著心路繼續走，你們經過了幾個村莊。因為靠近首都，許多村莊都很繁華。跨過「國王大橋」，你看到了梅爾沃的大門。門口排著長隊，都是等待進去的人。\n\n你跟那群人還有努力維持秩序的幾名守衛聊了一下，聽說因為流入了大量的走私貨，這座城市已經封鎖了，限制外來者進入。只有持訪客通行證或公民身分證明，才能進去。訪客通行證的價格……高得離譜。\n\n一群自大的貴族揮著通行證和葡萄酒瓶，十分張揚。他們經過排隊等待進城的人群，嘴裡一直在嘲諷和羞辱。你和[Companion Name]互相看了看，無奈地笑了。

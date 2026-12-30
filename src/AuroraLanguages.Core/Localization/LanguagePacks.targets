@@ -1,0 +1,12 @@
+<Project>
+  <ItemGroup>
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)Packs\*.game.json"
+                      WithCulture="false" LogicalName="Aurora.%(Filename).json" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)Packs\Interface.tsv"
+                      WithCulture="false" LogicalName="Aurora.Interface.tsv" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)Packs\English.tsv"
+                      WithCulture="false" LogicalName="Aurora.English.tsv" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)Packs\Chinese.tsv"
+                      WithCulture="false" LogicalName="Aurora.Chinese.tsv" />
+  </ItemGroup>
+</Project>
