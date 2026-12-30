@@ -1,3 +1,4 @@
+import hashlib
 import json
 import re
 import subprocess
@@ -22,6 +23,13 @@ for file in supplement_files:
 
 interface_rows = (packs / "Interface.tsv").read_text(encoding="utf-8-sig").splitlines()
 assert all(len(line.split("\t")) == 14 for line in interface_rows), "Interface.tsv must have 14 columns"
+manifest = root / "docs/catalogue-sha256.json"
+if manifest.exists():
+    resources = supplement_files + [packs / name for name in ("Chinese.tsv", "English.tsv", "Interface.tsv")]
+    expected_hashes = {
+        f.relative_to(root).as_posix(): hashlib.sha256(f.read_bytes()).hexdigest() for f in resources
+    }
+    assert json.loads(manifest.read_text(encoding="utf-8")) == expected_hashes, "catalogue hash mismatch"
 
 english_rows = (packs / "English.tsv").read_text(encoding="utf-8-sig").splitlines()
 assert len(english_rows) > 1 and all(len(line.split("\t")) == 2 for line in english_rows), "English.tsv column mismatch"
@@ -73,7 +81,8 @@ if (root / ".git").exists():
         .decode()
         .split("\0")
     )
-    allowed_names = {".gitignore", ".gitattributes", "LICENSE"}
+    allowed_names = {".gitignore", ".gitattributes", "LICENSE", ".github/workflows/catalogue.yml",
+                     "docs/catalogue-sha256.json"}
     allowed_suffixes = {".md", ".cs", ".csproj", ".props", ".targets", ".tsv", ".ps1", ".cmd", ".py"}
     for name in filter(None, tracked):
         file = root / name
