@@ -19,3 +19,26 @@ jobs:
           python3 tests/check.py
           python3 tests/release.py
           python3 tests/test_checkout.py
+  propose:
+    needs: verify
+    if: github.event_name == 'push' && github.repository == 'transbot/Melvor2Aurora-Localization' && startsWith(github.ref, 'refs/heads/sync/localization-')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - name: Open a proposal / 创建待审查的拉取请求
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF_NAME" == "sync/localization-${GITHUB_SHA:0:16}" ]]
+          api="repos/$GITHUB_REPOSITORY"
+          count=$(gh api "$api/pulls?state=all&base=main&head=$GITHUB_REPOSITORY_OWNER:$GITHUB_REF_NAME" --jq 'length')
+          if [[ "$count" == 0 ]]; then
+            gh api "$api/pulls" -f base=main -f head="$GITHUB_REF_NAME" \
+              -f title='Refresh language resources / 更新语言资源' \
+              -f body='Review the translations and catalogue checks before merging. 合并前请核对译文和资源检查结果。' \
+              --jq .html_url
+          fi
