@@ -1,0 +1,15 @@
+{
+  "src/AuroraLanguages.Core/Localization/Packs/Chinese.tsv": "068ab099446c660eeec913e640d0169349ed6453480fb18ed128993ebb879bc0",
+  "src/AuroraLanguages.Core/Localization/Packs/English.tsv": "9c15c4ce73a823fea726cee229838213e41a4232bbc237c2a1db126180cc94d2",
+  "src/AuroraLanguages.Core/Localization/Packs/Interface.tsv": "a6adfdf25a0a205e0a7c5dbf342281e14f43f948aca3a54d2ffaf604c973f811",
+  "src/AuroraLanguages.Core/Localization/Packs/de_DE.game.json": "69e7dd778c0e3a84d0d6afd6d15c1ed9104339ba381b6e7f9e6773bbb1fa2fc4",
+  "src/AuroraLanguages.Core/Localization/Packs/es_ES.game.json": "b8e24c6e106d646946b486a2abeb66192140e45ff9d079cc5d93e1e54273ec30",
+  "src/AuroraLanguages.Core/Localization/Packs/fr_FR.game.json": "38baaf26255b06b1261ca277dc49cb4e18b70f79c4a72cca3ef40908423c4015",
+  "src/AuroraLanguages.Core/Localization/Packs/it_IT.game.json": "52db47d42012dc19c18895505defb307496351632ad613c5ea1617dd00375368",
+  "src/AuroraLanguages.Core/Localization/Packs/ja_JP.game.json": "e9d2fe21d7b4e2be7af81b5b580ee5c04d0b300665987881eb71cf1eee4d1912",
+  "src/AuroraLanguages.Core/Localization/Packs/ko_KR.game.json": "15669e46f94160f0cb6cf9aba8562e76e4d885bf055eec7420519efc59e57142",
+  "src/AuroraLanguages.Core/Localization/Packs/pt_BR.game.json": "a98c38fdd0cf7757e44d9012ddd09bf8da2d066a51c162c8693420a16f516fa1",
+  "src/AuroraLanguages.Core/Localization/Packs/pt_PT.game.json": "fb7a6e75b281ca0d8cb007285155b9135134e7034c9e0bee85ac33598658faae",
+  "src/AuroraLanguages.Core/Localization/Packs/ru_RU.game.json": "0088ceaf3724d6ba9256c2a3d65a8f5a0bc1d928e599f544e1e7934f1a73580a",
+  "src/AuroraLanguages.Core/Localization/Packs/tr_TR.game.json": "8fd1db82cc42dd9e68d963d2d3f72206336a77b2794e73df51de0149fa0d1c34"
+}

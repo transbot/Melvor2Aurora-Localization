@@ -1,10 +1,10 @@
 @echo off
-setlocal
+setlocal DisableDelayedExpansion
 if "%~1"=="" goto interactive
-powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File "%~dp0manage.ps1" uninstall "%~1"
+"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoLogo -NoProfile -ExecutionPolicy Bypass -File "%~dp0manage.ps1" uninstall %*
 exit /b %ERRORLEVEL%
 :interactive
-powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File "%~dp0manage.ps1" uninstall
+"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoLogo -NoProfile -ExecutionPolicy Bypass -File "%~dp0manage.ps1" uninstall
 set "EXIT_CODE=%ERRORLEVEL%"
 echo.
 pause

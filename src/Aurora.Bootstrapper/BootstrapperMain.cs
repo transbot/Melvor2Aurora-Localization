@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Reflection;
+using System.Reflection.Metadata;
+using System.Reflection.PortableExecutable;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Runtime.Loader;
@@ -10,6 +12,16 @@ namespace GodotPlugins.Game
 {
     internal static unsafe class Main
     {
+        private static MethodInfo? FindGameEntry(Type type)
+        {
+            var method = type.GetMethod("InitializeFromGameProject",
+                BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public,
+                new[] { typeof(nint), typeof(nint), typeof(nint), typeof(int) });
+            return method != null && !method.ContainsGenericParameters &&
+                method.ReturnType == typeof(Godot.NativeInterop.godot_bool) &&
+                method.IsDefined(typeof(UnmanagedCallersOnlyAttribute), false) ? method : null;
+        }
+
         [UnmanagedCallersOnly(EntryPoint = "godotsharp_game_main_init")]
         private static byte InitializeFromGameProject(
             nint godotDllHandle,
@@ -23,15 +35,12 @@ namespace GodotPlugins.Game
 
                 string baseDir = AppContext.BaseDirectory;
                 string melvorDllPath = Path.Combine(baseDir, "GamesByMalcs.Melvor2.dll");
+                var context = AssemblyLoadContext.GetLoadContext(typeof(Main).Assembly)!;
                 Assembly melvorAsm = File.Exists(melvorDllPath)
-                    ? AssemblyLoadContext.GetLoadContext(typeof(Main).Assembly)!.LoadFromAssemblyPath(melvorDllPath)
-                    : typeof(GamesByMalcs.Melvor2.Main).Assembly;
+                    ? context.LoadFromAssemblyPath(melvorDllPath)
+                    : context.LoadFromAssemblyName(new AssemblyName("GamesByMalcs.Melvor2"));
 
-                Type? vanillaEntryType = melvorAsm.GetType("GodotPlugins.Game.Main", throwOnError: true);
-                MethodInfo? vanillaInit = vanillaEntryType?.GetMethod(
-                    "InitializeFromGameProject",
-                    BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public);
-
+                var vanillaInit = FindGameEntry(melvorAsm.GetType("GodotPlugins.Game.Main", throwOnError: true)!);
                 if (vanillaInit == null)
                 {
                     Aurora.Bootstrapper.BootLog.Write("ERROR: Could not locate vanilla InitializeFromGameProject.");
@@ -40,8 +49,8 @@ namespace GodotPlugins.Game
 
                 RuntimeHelpers.PrepareMethod(vanillaInit.MethodHandle);
                 nint fnPtr = vanillaInit.MethodHandle.GetFunctionPointer();
-                var initDelegate = (delegate* unmanaged<nint, nint, nint, int, byte>)fnPtr;
-                byte result = initDelegate(godotDllHandle, outManagedCallbacks, unmanagedCallbacks, unmanagedCallbacksSize);
+                var initDelegate = (delegate* unmanaged<nint, nint, nint, int, Godot.NativeInterop.godot_bool>)fnPtr;
+                byte result = (byte)initDelegate(godotDllHandle, outManagedCallbacks, unmanagedCallbacks, unmanagedCallbacksSize);
 
                 Aurora.Bootstrapper.BootLog.Write($"Vanilla InitializeFromGameProject returned {result}.");
 
@@ -107,19 +116,40 @@ namespace Aurora.Bootstrapper
             if (System.Threading.Interlocked.Exchange(ref started, 1) != 0) return;
             try
             {
-                var parent = Directory.GetParent(Path.TrimEndingDirectorySeparator(managedDir));
-                if (parent == null) return;
-                string mods = Path.Combine(parent.FullName, "mods");
+                string mods = ModulesPath(managedDir);
                 string registry = Path.Combine(mods, "aurora-v1.txt");
                 if (!File.Exists(registry) || Linked(mods) || Linked(registry)) return;
-                var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-                foreach (string line in File.ReadLines(registry))
+                var records = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+                foreach (string line in File.ReadLines(registry, new System.Text.UTF8Encoding(false, true)))
                 {
                     var row = line.Split('=');
                     if (row.Length != 2 || !System.Text.RegularExpressions.Regex.IsMatch(
-                            row[0], @"\AAurora[A-Za-z0-9]{1,48}\z") || !seen.Add(row[0])) continue;
-                    try { Activate(mods, row[0], row[1]); }
-                    catch (Exception error) { BootLog.Write($"Skipping module {row[0]}: {error.Message}"); }
+                            row[0], @"\AAurora(?:\.Bootstrapper|[A-Za-z0-9]{1,48})\z") ||
+                        !System.Text.RegularExpressions.Regex.IsMatch(row[1], @"\A[A-F0-9]{64}\z") ||
+                        !records.TryAdd(row[0], row[1]))
+                        throw new InvalidDataException("Invalid or duplicate Aurora record");
+                }
+                if (!records.Remove("Aurora.Bootstrapper", out string? self) || records.Count == 0)
+                    throw new InvalidDataException("Incomplete Aurora registry");
+                string runtime = typeof(ModDirectoryLoader).Assembly.Location;
+                if (Linked(runtime) || Hash(File.ReadAllBytes(runtime)) != self)
+                    throw new InvalidDataException("Runtime differs from installed copy");
+
+                // Resolve all identities before the first entry observes the set of loaded modules.
+                var pending = new List<(string Id, MethodInfo Method)>();
+                foreach (var (id, digest) in records)
+                {
+                    try { pending.Add((id, Resolve(mods, id, digest))); }
+                    catch (Exception error) { BootLog.Write($"Skipping module {id}: {error.Message}"); }
+                }
+                foreach (var (id, method) in pending)
+                {
+                    try
+                    {
+                        method.Invoke(null, null);
+                        BootLog.Write($"Started {id}");
+                    }
+                    catch (Exception error) { BootLog.Write($"Cannot start {id}: {error.GetBaseException().Message}"); }
                 }
             }
             catch (Exception error)
@@ -128,29 +158,48 @@ namespace Aurora.Bootstrapper
             }
         }
 
+        private static string ModulesPath(string managedDir)
+        {
+            var root = Directory.GetParent(Path.TrimEndingDirectorySeparator(managedDir));
+            if (root?.Name == "Resources" && root.Parent?.Name == "Contents" &&
+                root.Parent.Parent is { Extension: ".app" } app)
+                root = app.Parent;
+            return Path.Combine(root?.FullName ?? throw new DirectoryNotFoundException(), "mods");
+        }
+
         private static bool Linked(string path) =>
             (File.GetAttributes(path) & FileAttributes.ReparsePoint) != 0;
 
-        private static void Activate(string mods, string id, string expected)
+        private static string Hash(byte[] data) =>
+            Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(data));
+
+        private static MethodInfo Resolve(string mods, string id, string expected)
         {
             string folder = Path.Combine(mods, id);
             string name = id + ".Core";
             string file = Path.Combine(folder, name + ".dll");
             if (Linked(folder) || Linked(file)) throw new IOException("Linked path");
-            using var input = File.OpenRead(file);
-            string digest = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(input));
-            if (!digest.Equals(expected, StringComparison.OrdinalIgnoreCase))
+            byte[] bytes = File.ReadAllBytes(file);
+            if (Hash(bytes) != expected)
                 throw new InvalidDataException("Module differs from installed copy");
-            if (AssemblyName.GetAssemblyName(file).Name != name)
-                throw new InvalidDataException("Assembly identity mismatch");
-            var assembly = Context.LoadFromAssemblyPath(file);
+            using var input = new MemoryStream(bytes, writable: false);
+            using (var pe = new PEReader(input, PEStreamOptions.LeaveOpen))
+            {
+                MetadataReader metadata = pe.GetMetadataReader();
+                if (metadata.GetString(metadata.GetAssemblyDefinition().Name) != name)
+                    throw new InvalidDataException("Assembly identity mismatch");
+            }
+            foreach (var loaded in Context.Assemblies)
+                if (string.Equals(loaded.GetName().Name, name, StringComparison.OrdinalIgnoreCase))
+                    throw new InvalidDataException("Module identity already loaded");
+            input.Position = 0;
+            var assembly = Context.LoadFromStream(input);
             var entry = assembly.GetType(name + ".Entry", throwOnError: true)!;
             var method = entry.GetMethod("OnStandaloneLoad", BindingFlags.Public | BindingFlags.Static |
                 BindingFlags.DeclaredOnly, Type.EmptyTypes);
-            if (method == null || method.ReturnType != typeof(void))
+            if (method == null || method.ReturnType != typeof(void) || method.ContainsGenericParameters)
                 throw new MissingMethodException(entry.FullName, "OnStandaloneLoad");
-            method.Invoke(null, null);
-            BootLog.Write($"Started {id}");
+            return method;
         }
     }
 }

@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
-using System.Reflection;
+using Aurora.Shared;
 using System.Runtime.CompilerServices;
 using GamesByMalcs.Melvor2.Entities.Bank;
 using GamesByMalcs.Melvor2.Localization;
@@ -19,7 +19,7 @@ internal static class BankTabLabels
     private static readonly ConditionalWeakTable<BankTabInventory, object> Edited = new();
 
     private static T? Part<T>(object owner, string name) where T : class =>
-        owner.GetType().GetProperty(name, BindingFlags.NonPublic | BindingFlags.Instance)?.GetValue(owner) as T;
+        OptionalApi.Read<T>(owner, name);
 
     private static Dictionary<string, int> GeneratedNames()
     {

@@ -6,6 +6,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Include="../Aurora.Shared/*.cs" />
     <Reference Include="GamesByMalcs.Melvor2">
       <HintPath>$(Melvor2ManagedDir)\GamesByMalcs.Melvor2.dll</HintPath>
       <Private>false</Private>

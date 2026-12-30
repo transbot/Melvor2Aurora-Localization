@@ -1,6 +1,6 @@
 using System;
 using System.Linq;
-using System.Reflection;
+using Aurora.Shared;
 using GamesByMalcs.Melvor2.Components.Loadouts;
 using GamesByMalcs.Melvor2.Components.ToolbeltEquipping;
 using GamesByMalcs.Melvor2.CustomControls;
@@ -19,8 +19,20 @@ public static class GameTextPatches
     private const string UpgradeItem = "Aurora.UpgradeItem";
     private const string WidthHook = "aurora_toolbelt_width";
 
+    private static SceneTree? installedTree;
+    private const string Installed = "aurora_game_text_patches";
+
+    internal static void Release(SceneTree tree)
+    {
+        if (!ReferenceEquals(installedTree, tree)) return;
+        installedTree = null;
+        tree.NodeAdded -= OnNodeAdded;
+        tree.RemoveMeta(Installed);
+    }
+
     public static void Install(SceneTree tree)
     {
+        if (tree.HasMeta(Installed)) return;
         foreach (string code in TranslationServer.GetLoadedLocales())
         {
             Translation? resource = TranslationServer.FindTranslations(code, exact: true).FirstOrDefault();
@@ -49,11 +61,9 @@ public static class GameTextPatches
             if (!code.StartsWith("zh", StringComparison.OrdinalIgnoreCase)) continue;
             ChineseCorrections.Install(resource, traditional);
         }
-        if (!tree.HasMeta("aurora_game_text_patches"))
-        {
-            tree.SetMeta("aurora_game_text_patches", true);
-            tree.NodeAdded += OnNodeAdded;
-        }
+        installedTree = tree;
+        tree.SetMeta(Installed, true);
+        tree.NodeAdded += OnNodeAdded;
         Visit(tree.Root);
 
         // Editing a loaded translation does not notify already visible controls.
@@ -93,12 +103,9 @@ public static class GameTextPatches
         owner.SetMeta("aurora_loadout", true);
         void Bind()
         {
-            const BindingFlags flags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
             bool menu = owner is LoadoutSelectMenu;
-            Type type = owner.GetType();
-            var binding = type.GetProperty(menu ? "Component" : "Loadout", flags);
-            if (binding == null || type.GetProperty(menu ? "CurrentLoadoutLabel" : "SelectButton", flags)
-                    ?.GetValue(owner) is not Control display) return;
+            if (OptionalApi.Read<Control>(owner, menu ? "CurrentLoadoutLabel" : "SelectButton")
+                is not { } display) return;
             ActiveLoadoutSlot? watched = null;
             void OnNameChanged(object? sender, EventArgs args) => Sync();
             void Stop()
@@ -109,12 +116,9 @@ public static class GameTextPatches
             void Sync()
             {
                 if (!GodotObject.IsInstanceValid(owner) || !owner.IsInsideTree() || !GodotObject.IsInstanceValid(display)) return;
-                var slot = binding.GetValue(owner) switch
-                {
-                    LoadoutComponent component => component.CurrentLoadout,
-                    ActiveLoadoutSlot bound => bound,
-                    _ => null
-                };
+                var slot = menu ? OptionalApi.Read<LoadoutComponent>(owner, "Component")?.CurrentLoadout
+                    : OptionalApi.Read<ActiveLoadoutSlot>(owner, "Loadout");
+                if (slot == null) { Stop(); return; }
                 // A folded button receives no minimum-size update when renamed.
                 if (slot != watched)
                 {

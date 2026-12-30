@@ -4,4 +4,7 @@
     <UseAppHost>false</UseAppHost>
     <GenerateRuntimeConfigurationFiles>true</GenerateRuntimeConfigurationFiles>
   </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../src/Aurora.Shared/*.cs" />
+  </ItemGroup>
 </Project>

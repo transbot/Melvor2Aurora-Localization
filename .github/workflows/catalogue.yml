@@ -10,35 +10,60 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
+    outputs:
+      base: ${{ steps.guard.outputs.base }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - run: |
-          python3 tests/check.py
-          python3 tests/release.py
-          python3 tests/test_checkout.py
+          fetch-depth: 2
+      - name: Check proposal boundary / 检查待审分支
+        if: github.event_name == 'push' && startsWith(github.ref, 'refs/heads/sync/')
+        id: guard
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF_NAME" == "sync/localization-${GITHUB_SHA:0:16}" ]]
+          base=$(git ls-remote --exit-code origin refs/heads/main | cut -f1)
+          [[ "$base" =~ ^[a-f0-9]{40}$ && "$(git show -s --format=%P HEAD)" == "$base" ]]
+          git diff-tree -r -z --no-commit-id --name-only --no-renames "$base" HEAD > "$RUNNER_TEMP/changes"
+          while IFS= read -r -d '' name; do
+            case "$name" in
+              docs/catalogue-sha256.json|src/AuroraLanguages.Core/Localization/Packs/*) ;;
+              *) exit 1 ;;
+            esac
+          done < "$RUNNER_TEMP/changes"
+          python3 -B tests/check.py --sync-base "$base"
+          echo "base=$base" >> "$GITHUB_OUTPUT"
+      - name: Verify checkout / 验证源码
+        run: |
+          python3 -B tests/check.py
+          python3 -B tests/release.py
+          python3 -B tests/test_checkout.py
+          python3 -B tests/test_catalogue.py
+          python3 -B tests/test_propose.py
+          python3 -B tests/test_lifecycle.py
+          python3 -B tests/test_package.py
   propose:
     needs: verify
-    if: github.event_name == 'push' && github.repository == 'transbot/Melvor2Aurora-Localization' && startsWith(github.ref, 'refs/heads/sync/localization-')
+    if: >-
+      github.event_name == 'push' && github.repository == 'transbot/Melvor2Aurora-Localization' &&
+      startsWith(github.ref, 'refs/heads/sync/localization-') && needs.verify.outputs.base != ''
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    concurrency: catalogue-proposals
     permissions:
       contents: read
       pull-requests: write
     steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ needs.verify.outputs.base }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /tests/propose.py
       - name: Open a proposal / 创建待审查的拉取请求
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          [[ "$GITHUB_REF_NAME" == "sync/localization-${GITHUB_SHA:0:16}" ]]
-          api="repos/$GITHUB_REPOSITORY"
-          count=$(gh api "$api/pulls?state=all&base=main&head=$GITHUB_REPOSITORY_OWNER:$GITHUB_REF_NAME" --jq 'length')
-          if [[ "$count" == 0 ]]; then
-            gh api "$api/pulls" -f base=main -f head="$GITHUB_REF_NAME" \
-              -f title='Refresh language resources / 更新语言资源' \
-              -f body='Review the translations and catalogue checks before merging. 合并前请核对译文和资源检查结果。' \
-              --jq .html_url
-          fi
+          BASE: ${{ needs.verify.outputs.base }}
+        run: python3 -I -B tests/propose.py

@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Reflection;
+using Aurora.Shared;
 using System.Text;
 using GamesByMalcs.Melvor2.Localization;
 using GamesByMalcs.Melvor2.Settings;
@@ -16,10 +16,12 @@ namespace AuroraLanguages.Core;
 internal sealed class GameLanguages
 {
     private const string EnglishPo = "res://Locale/en_GB.po";
-    private static readonly BindingFlags InstanceProperties = BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public;
     private readonly Preferences _config;
     private readonly Action<string> _log;
     private readonly HashSet<string> _provided = new(StringComparer.OrdinalIgnoreCase);
+    private readonly Dictionary<string, string> _addedNames = new();
+    private readonly List<(Node Node, List<LanguageButtonView>? Buttons)> _addedButtons = new();
+    private IDictionary<string,string>? _names;
     private UserSettings? _settings;
     internal QuestNameGrammar Names { get; } = new();
 
@@ -40,6 +42,7 @@ internal sealed class GameLanguages
         }
         catch (Exception error)
         {
+            service.Release();
             log($"Game translations unavailable. Preserving installed languages. {error.Message}");
         }
         return service;
@@ -54,8 +57,8 @@ internal sealed class GameLanguages
         }
         var original = TranslationServer.GetLoadedLocales().ToHashSet(StringComparer.OrdinalIgnoreCase);
         var messages = GameMessage.Parse(Godot.FileAccess.GetFileAsString(EnglishPo));
-        var names = typeof(Locale).GetField("s_languageNames", BindingFlags.Static | BindingFlags.NonPublic)?
-            .GetValue(null) as IDictionary<string, string>;
+        _names = OptionalApi.Field<IDictionary<string,string>>(typeof(Locale), "s_languageNames");
+        if (_names == null) return;
         var registeredTime = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         foreach (var language in Language.Supplements)
         {
@@ -74,7 +77,7 @@ internal sealed class GameLanguages
                 _owned.Add(resource);
                 _provided.Add(code);
                 Names.Register(resource);
-                names?.TryAdd(code, language.Name);
+                if (_names.TryAdd(code, language.Name)) _addedNames.Add(code, language.Name);
                 _log($"Locale {code} matched {count}/{messages.Count} source messages");
                 if (registeredTime.Add(prefix)) RegisterTime(language, resource);
             }
@@ -134,6 +137,8 @@ internal sealed class GameLanguages
                 return language.Code == "fr_FR" ? (value > 1 ? 1 : 0) : (value == 1 ? 0 : 1);
             }
         };
+        var existing = OptionalApi.Field<IDictionary<string, TimeTextInfo>>(typeof(CommonLanguagesTimeTextInfo), "_customLanguage");
+        if (existing == null || existing.ContainsKey(language.Code[..2])) return;
         CommonLanguagesTimeTextInfo.AddLanguage(language.Code[..2], info);
         _time.Add(language.Code[..2], info);
     }
@@ -143,7 +148,7 @@ internal sealed class GameLanguages
         // First-run setup uses a separate scene. Let its native factory attach the
         // LanguageSelected callback, retaining the original buttons and focus.
         if (node is LanguageSelectPanel setup && setup.IsNodeReady() &&
-            typeof(LanguageSelectPanel).GetProperty("OptionsContainer", InstanceProperties)?.GetValue(setup)
+            OptionalApi.Read<VBoxContainer>(setup, "OptionsContainer")
                 is VBoxContainer container)
         {
             var existing = container.GetChildren().OfType<Button>().Select(b => b.Language)
@@ -151,10 +156,14 @@ internal sealed class GameLanguages
             if (_provided.Any(code => !existing.Contains(code)))
             {
                 int originalCount = container.GetChildCount();
-                typeof(LanguageSelectPanel).GetMethod("PopulateLanguageButtons", InstanceProperties)?.Invoke(setup, null);
+                bool complete = OptionalApi.Invoke(setup, "PopulateLanguageButtons");
                 foreach (var button in container.GetChildren().Skip(originalCount).OfType<Button>())
                 {
-                    if (existing.Add(button.Language)) continue;
+                    if (complete && existing.Add(button.Language))
+                    {
+                        _addedButtons.Add((button, null));
+                        continue;
+                    }
                     container.RemoveChild(button);
                     button.QueueFree();
                 }
@@ -164,9 +173,9 @@ internal sealed class GameLanguages
         // The native view normally builds its buttons in _Ready. Handle an already open menu too.
         if (node is LanguageSettingsView view && view.IsNodeReady())
         {
-            object? Read(string name) => typeof(LanguageSettingsView).GetProperty(name, InstanceProperties)?.GetValue(view);
-            if (Read("OptionsContainer") is VBoxContainer parent && Read("LanguageButtonScene") is PackedScene scene &&
-                Read("LanguageButtons") is List<LanguageButtonView> buttons)
+            if (OptionalApi.Read<VBoxContainer>(view, "OptionsContainer") is { } parent &&
+                OptionalApi.Read<PackedScene>(view, "LanguageButtonScene") is { } scene &&
+                OptionalApi.Read<List<LanguageButtonView>>(view, "LanguageButtons") is { } buttons)
             {
                 foreach (string code in _provided)
                 {
@@ -175,7 +184,8 @@ internal sealed class GameLanguages
                     button.SetLocale(code);
                     parent.AddChild(button);
                     buttons.Add(button);
-                    if (Read("Settings") is UserSettings settings) button.Bind(settings);
+                    _addedButtons.Add((button, buttons));
+                    if (OptionalApi.Read<UserSettings>(view, "Settings") is { } settings) button.Bind(settings);
                 }
             }
         }
@@ -200,13 +210,27 @@ internal sealed class GameLanguages
     internal void Release()
     {
         if (_settings != null) _settings.LanguageChanged -= LanguageChanged;
+        _settings = null;
         Names.Bind(null);
+        foreach (var (node, buttons) in _addedButtons)
+        {
+            if (node is LanguageButtonView button) buttons?.Remove(button);
+            if (!GodotObject.IsInstanceValid(node) || node.IsQueuedForDeletion()) continue;
+            node.GetParent()?.RemoveChild(node);
+            node.QueueFree();
+        }
+        _addedButtons.Clear();
+        if (_names != null)
+            foreach (var (code, text) in _addedNames)
+                if (_names.TryGetValue(code, out var currentName) && currentName == text) _names.Remove(code);
+        _addedNames.Clear();
+        _provided.Clear();
         foreach (var resource in _owned) TranslationServer.RemoveTranslation(resource);
         _owned.Clear();
         // This SmartFormat build has no public unregister. Never clear another mod's replacement.
-        if (typeof(CommonLanguagesTimeTextInfo).GetField("_customLanguage",
-            BindingFlags.NonPublic | BindingFlags.Static)?.GetValue(null)
-            is IDictionary<string, TimeTextInfo> registered)
+        if (_time.Count > 0 &&
+            OptionalApi.Field<IDictionary<string,TimeTextInfo>>(typeof(CommonLanguagesTimeTextInfo), "_customLanguage")
+                is { } registered)
         {
             foreach (var (key, value) in _time)
                 if (registered.TryGetValue(key, out var current) && ReferenceEquals(value, current))

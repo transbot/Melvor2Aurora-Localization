@@ -2,15 +2,11 @@
   <PropertyGroup>
     <AssemblyName>Aurora.Bootstrapper</AssemblyName>
     <RootNamespace>Aurora.Bootstrapper</RootNamespace>
-    <Version>1.0.0</Version>
+    <Version>1.0.1</Version>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
 
   <ItemGroup>
-    <Reference Include="GamesByMalcs.Melvor2">
-      <HintPath>$(Melvor2ManagedDir)\GamesByMalcs.Melvor2.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
     <Reference Include="GodotSharp">
       <HintPath>$(Melvor2ManagedDir)\GodotSharp.dll</HintPath>
       <Private>false</Private>

@@ -15,12 +15,12 @@ class CheckoutPaths(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.base = Path(temp.name)
         self.repo = self.base / "bin" / "obj" / "artifacts" / "dist" / "Aurora test"
-        for name in ("src", "installer", "tests"):
+        for name in ("src", "installer", "tests", ".github", "docs", "media"):
             shutil.copytree(
                 ROOT / name, self.repo / name,
                 ignore=shutil.ignore_patterns("bin", "obj", "__pycache__"),
             )
-        for name in ("build.ps1", "README.md", "README.zh-CN.md", ".gitignore"):
+        for name in ("build.ps1", "README.md", "README.zh-CN.md", ".gitignore", ".gitattributes", "LICENSE", "Directory.Build.props"):
             shutil.copyfile(ROOT / name, self.repo / name)
         subprocess.run(["git", "init", "--quiet"], cwd=self.repo, check=True)
 

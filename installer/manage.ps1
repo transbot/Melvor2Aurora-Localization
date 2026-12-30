@@ -1,6 +1,8 @@
-﻿param(
+﻿[CmdletBinding(DefaultParameterSetName='Directory')]
+param(
     [Parameter(Mandatory, Position = 0)][ValidateSet('install', 'uninstall')][string]$ActionName,
-    [Parameter(Position = 1)][string]$GameDir = ''
+    [Parameter(Position = 1, ParameterSetName = 'Directory')][string]$GameDir = '',
+    [Parameter(Mandatory, ParameterSetName = 'Edition')][ValidateSet('All','Retail','Playtest')][string]$Target
 )
 $ErrorActionPreference = 'Stop'
 # Aurora v1 package manager. Compatible with Windows PowerShell 5.1+ and PowerShell 7+.
@@ -107,10 +109,14 @@ function Write-AuroraOverride($Config) {
     Set-AuroraFileBytes $Config.Path ($AuroraUtf8.GetBytes($output))
 }
 
+function Get-AuroraOwnedBlock($Config) {
+    $pattern = '\n; Aurora Modules \((created|appended)\)\r?\n\[dotnet\]\r?\nproject/assembly_name="Aurora\.Bootstrapper"\r?\n; End Aurora Modules(?:\r?\n|\z)'
+    return [regex]::Match($Config.Text, $pattern)
+}
+
 function Remove-AuroraOverride($Config) {
     if ($Config.Loader -ne $AuroraAssembly) { return }
-    $pattern = '\n; Aurora Modules \((created|appended)\)\r?\n\[dotnet\]\r?\nproject/assembly_name="Aurora\.Bootstrapper"\r?\n; End Aurora Modules(?:\r?\n|\z)'
-    $owned = [regex]::Match($Config.Text, $pattern)
+    $owned = Get-AuroraOwnedBlock $Config
     if ($owned.Success) {
         $before = $Config.Text.Substring(0, $owned.Index)
         $after = $Config.Text.Substring($owned.Index + $owned.Length)
@@ -211,12 +217,24 @@ function Find-AuroraSteamInstalls {
     $seenDirs = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::OrdinalIgnoreCase)
     foreach ($lib in $libs) {
         $common = if (Test-Path -LiteralPath (Join-Path $lib 'steamapps\common')) { Join-Path $lib 'steamapps\common' } else { Join-Path $lib 'common' }
-        foreach ($edition in @('Melvor Idle 2', 'Melvor Idle 2 Playtest')) {
-            $gamePath = Join-Path $common $edition
+        foreach ($app in @(
+            @{ Id = '3218350'; Edition = 'Retail'; Label = 'Melvor Idle 2' }
+            @{ Id = '3794500'; Edition = 'Playtest'; Label = 'Melvor Idle 2 Playtest' }
+        )) {
+            $folder = $app.Label
+            $acf = Join-Path (Split-Path -Parent $common) "appmanifest_$($app.Id).acf"
+            if ([IO.File]::Exists($acf)) {
+                if ([IO.File]::ReadAllText($acf, $AuroraUtf8) -notmatch '"installdir"\s+"([^"]+)"') { continue }
+                $folder = $Matches[1]
+                if ($folder -in @('.', '..') -or $folder.IndexOfAny([IO.Path]::GetInvalidFileNameChars()) -ge 0) {
+                    throw "Invalid install directory / 游戏安装目录无效: $acf"
+                }
+            }
+            $gamePath = Join-Path $common $folder
             if ((Test-Path -LiteralPath (Join-Path $gamePath 'Melvor2.exe')) -and
                 (Test-Path -LiteralPath (Join-Path $gamePath 'data_GamesByMalcs.Melvor2_windows_x86_64')) -and
                 $seenDirs.Add([IO.Path]::GetFullPath($gamePath))) {
-                $found += [PSCustomObject]@{ Label = $edition; Path = [IO.Path]::GetFullPath($gamePath) }
+                $found += [PSCustomObject]@{ Edition = $app.Edition; Label = $app.Label; Path = [IO.Path]::GetFullPath($gamePath) }
             }
         }
     }
@@ -241,6 +259,58 @@ function Read-AuroraRegistry([string]$Path) {
 function Write-AuroraRegistry([string]$Path, $Records) {
     $rows = foreach ($id in ($Records.Keys | Sort-Object)) { "$id=$($Records[$id])" }
     Set-AuroraFileBytes $Path ($AuroraUtf8.GetBytes(($rows -join [char]10) + [char]10))
+}
+
+function Get-AuroraSaveList([string]$Root) {
+    $files = @{}
+    $todo = [Collections.Generic.Stack[string]]::new()
+    $todo.Push($Root)
+    while ($todo.Count -gt 0) {
+        $dir = $todo.Pop()
+        foreach ($entry in Get-ChildItem -LiteralPath $dir -Force -ErrorAction Stop) {
+            if ($dir -eq $Root -and $entry.Name -eq 'mods' -and $entry.PSIsContainer) { continue }
+            if ($entry.Attributes -band [IO.FileAttributes]::ReparsePoint) {
+                throw "Cannot verify a linked save path '$($entry.FullName)'."
+            }
+            if ($entry.PSIsContainer) { $todo.Push($entry.FullName); continue }
+            $name = $entry.FullName.Substring($Root.Length + 1)
+            $files[$name] = "$($entry.Length) $(Get-AuroraDigest $entry.FullName)"
+        }
+    }
+    return $files
+}
+
+function Backup-AuroraSaves([string]$Root, [string]$Folder) {
+    # New users can have no save folder. Unreadable or invalid roots must abort.
+    try { $saveDir = Get-Item -LiteralPath $Root -Force -ErrorAction Stop }
+    catch [System.Management.Automation.ItemNotFoundException] { return }
+    if (-not $saveDir.PSIsContainer) { throw "Expected the save directory at '$Root'." }
+    $Root = [IO.Path]::GetFullPath($Root)
+    if ([IO.Path]::GetFullPath($Folder).StartsWith($Root + '\', [StringComparison]::OrdinalIgnoreCase)) {
+        throw 'Extract the installer outside the save directory.'
+    }
+    Assert-AuroraOrdinaryPath $Root
+    Assert-AuroraOrdinaryPath $Folder
+    $files = Get-AuroraSaveList $Root
+    if (-not $files.Count) { return }
+    $stamp = (Get-Date -Format 'yyyyMMdd_HHmmss') + '_' + [Guid]::NewGuid().ToString('N')
+    $pending = Join-Path $Folder ('.partial_' + $stamp)
+    $destination = Join-Path $Folder ('pre_install_' + $stamp)
+    [IO.Directory]::CreateDirectory($pending) | Out-Null
+    foreach ($name in $files.Keys) {
+        $target = Join-Path $pending $name
+        [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($target)) | Out-Null
+        [IO.File]::Copy((Join-Path $Root $name), $target)
+    }
+    foreach ($path in @($pending, $Root)) {
+        $check = Get-AuroraSaveList $path
+        if ($check.Count -ne $files.Count) { throw "Save file list changed while backing up '$Root'." }
+        foreach ($name in $files.Keys) {
+            if ($files[$name] -ne $check[$name]) { throw "Could not verify save backup for '$name'." }
+        }
+    }
+    [IO.Directory]::Move($pending, $destination)
+    Write-Host "[Backup] Verified $($files.Count) save/settings files in $destination" -ForegroundColor Green
 }
 
 function Invoke-AuroraTarget([string]$TargetDir) {
@@ -279,7 +349,7 @@ function Update-AuroraTarget([string]$dir) {
     $records = @{}
     if ([IO.File]::Exists($registry)) {
         $records = Read-AuroraRegistry $registry
-        if ($config.Loader -cne $AuroraAssembly -or !$config.Text.Contains('; End Aurora Modules') -or
+        if ($config.Loader -cne $AuroraAssembly -or !(Get-AuroraOwnedBlock $config).Success -or
             !$hasLink -or ![IO.File]::Exists($boot) -or (Get-AuroraDigest $boot) -ne $records[$AuroraAssembly]) {
             throw 'Aurora startup files changed. No changes made. / 检测到 Aurora 启动文件有变动，操作已停止。'
         }
@@ -313,12 +383,28 @@ function Update-AuroraTarget([string]$dir) {
             } else { Write-AuroraRegistry $registry $records }
         }
         if ([IO.Directory]::Exists($mod) -and ![IO.Directory]::GetFileSystemEntries($mod).Length) { [IO.Directory]::Delete($mod) }
-        Write-Host "$ModuleId uninstalled / 卸载完成 '$dir'."
+        Write-Host "[OK] $ModuleId uninstalled / 卸载完成 '$dir'."
         return
     }
 
     $bootSource = "$PSScriptRoot\$AuroraAssembly.dll"
+    Assert-AuroraOrdinaryPath $bootSource
+    Assert-AuroraOrdinaryPath $ModuleFile
+    $bootHash = Get-AuroraDigest $bootSource
+    $moduleHash = Get-AuroraDigest $ModuleFile
     $bootName = [Reflection.AssemblyName]::GetAssemblyName($bootSource)
+    $payloadPath = Join-Path $PSScriptRoot 'payload.json'
+    Assert-AuroraOrdinaryPath $payloadPath
+    $expected = [ordered]@{
+        module = $ModuleId
+        version = $bootName.Version.ToString()
+        runtime = $bootHash
+        core = $moduleHash
+    }
+    $record = ($expected | ConvertTo-Json -Compress) + [char]10
+    if (![IO.File]::Exists($payloadPath) -or [IO.File]::ReadAllText($payloadPath, $AuroraUtf8) -cne $record) {
+        throw 'Missing or mismatched package manifest. / 安装包清单缺失或内容不匹配，请重新解压完整安装包。'
+    }
     if ($bootName.Name -cne $AuroraAssembly -or $bootName.Version.Major -ne 1) {
         throw 'Incorrect Aurora runtime. / Aurora 启动组件版本不匹配。'
     }
@@ -327,12 +413,21 @@ function Update-AuroraTarget([string]$dir) {
         if ($installed.Name -cne $AuroraAssembly -or $installed.Version.Major -ne 1) {
             throw 'Unsupported Aurora runtime. / 不支持此 Aurora 启动组件版本。'
         }
-        if ($installed.Version -ge $bootName.Version) { $bootSource = $boot; $bootName = $installed }
+        if ($installed.Version -eq $bootName.Version -and $records[$AuroraAssembly] -cne $bootHash) {
+            throw 'Different runtime builds share one version. / 相同版本的启动组件内容不一致，已停止。'
+        }
+        if ($installed.Version -ge $bootName.Version) {
+            $bootSource = $boot
+            $bootName = $installed
+            $bootHash = $records[$AuroraAssembly]
+        }
     }
     $bootKey = "$AuroraAssembly/$($bootName.Version.ToString(3))"
     $files += $shared
     $VanillaRuntimeCfg = "$data\GamesByMalcs.Melvor2.runtimeconfig.json"
     $VanillaDepsPath = "$data\GamesByMalcs.Melvor2.deps.json"
+    Assert-AuroraOrdinaryPath $VanillaRuntimeCfg
+    Assert-AuroraOrdinaryPath $VanillaDepsPath
     $null = [IO.File]::ReadAllText($VanillaRuntimeCfg, $AuroraUtf8) | ConvertFrom-Json
     $DepsObj = [IO.File]::ReadAllText($VanillaDepsPath, $AuroraUtf8) | ConvertFrom-Json
     if (!$DepsObj.runtimeTarget.name) { throw "Invalid runtime target / 游戏运行时配置无效: $VanillaDepsPath" }
@@ -344,22 +439,39 @@ function Update-AuroraTarget([string]$dir) {
         $DepsObj.libraries | Add-Member -NotePropertyName $bootKey -NotePropertyValue $LibEntry -Force
     }
     $depsBytes = $AuroraUtf8.GetBytes(($DepsObj | ConvertTo-Json -Depth 64))
-    [IO.Directory]::CreateDirectory($mod) | Out-Null
-    Invoke-AuroraFileChange $files {
+    if ($ModuleId -ceq 'AuroraSuite') {
+        Backup-AuroraSaves (Join-Path $env:APPDATA 'Games By Malcs\Melvor Idle 2') (Join-Path $PSScriptRoot 'save-backups')
+    }
+    $created = @($mod, $mods) | Where-Object { ![IO.Directory]::Exists($_) }
+    try {
+      [IO.Directory]::CreateDirectory($mod) | Out-Null
+      Invoke-AuroraFileChange $files {
         Set-AuroraFileBytes $core ([IO.File]::ReadAllBytes($ModuleFile))
         if ($bootSource -ne $boot) { Set-AuroraFileBytes $boot ([IO.File]::ReadAllBytes($bootSource)) }
         Set-AuroraFileBytes $runtime ([IO.File]::ReadAllBytes($VanillaRuntimeCfg))
         Set-AuroraFileBytes $deps $depsBytes
         $records[$ModuleId] = Get-AuroraDigest $core
         $records[$AuroraAssembly] = Get-AuroraDigest $boot
+        if ($records[$ModuleId] -cne $moduleHash -or $records[$AuroraAssembly] -cne $bootHash) {
+            throw 'Package changed during installation. / 安装过程中组件已变化，正在恢复。'
+        }
         Write-AuroraRegistry $registry $records
         Write-AuroraOverride $config
         if (!$hasLink) {
             $target = if ($PSVersionTable.PSVersion.Major -eq 5) { [Management.Automation.WildcardPattern]::Escape($data) } else { $data }
             New-Item -ItemType Junction -Path $link -Target $target | Out-Null
         }
+      }
+    } catch {
+        foreach ($path in $created) {
+            Assert-AuroraOrdinaryPath $path
+            if ([IO.Directory]::Exists($path) -and ![IO.Directory]::GetFileSystemEntries($path).Length) {
+                [IO.Directory]::Delete($path)
+            }
+        }
+        throw
     }
-    Write-Host "$ModuleId installed / 安装完成 -> $dir"
+    Write-Host "[OK] $ModuleId installed / 安装完成 -> $dir"
 }
 
 if (![string]::IsNullOrWhiteSpace($GameDir)) {
@@ -372,6 +484,14 @@ Write-Host " Melvor2Aurora / $ModuleId ($ActionName)"
 Write-Host "========================================================"
 $detected = @(Find-AuroraSteamInstalls)
 $targets = @()
+if ($Target) {
+    $selected = @($detected | Where-Object { $Target -eq 'All' -or $_.Edition -eq $Target })
+    if (!$selected.Count -or ($Target -ne 'All' -and $selected.Count -ne 1)) {
+        throw 'No unique game folder found. Use -GameDir. / 无法确定游戏目录，请使用 -GameDir。'
+    }
+    foreach ($edition in $selected) { Invoke-AuroraTarget $edition.Path }
+    exit 0
+}
 if ($detected.Count -gt 0) {
     Write-Host "Detected installations / 检测到的游戏目录"
     for ($i = 0; $i -lt $detected.Count; $i++) {

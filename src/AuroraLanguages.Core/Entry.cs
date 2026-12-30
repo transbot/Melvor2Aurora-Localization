@@ -1,48 +1,45 @@
 using System;
-using System.Linq;
+using Aurora.Shared;
 using System.Reflection;
 using System.Threading;
 using Godot;
 using GamesByMalcs.Melvor2;
 using GamesByMalcs.Melvor2.Settings;
 
+[assembly: AssemblyMetadata("Aurora.Localization", "standalone-v1")]
+
 namespace AuroraLanguages.Core;
 
 public sealed class Entry
 {
     private static int started;
-    // Bundles that include both the language catalogue and the larger UI sheet own localization.
-    private static bool Bundled(Assembly assembly)
-    {
-        if (assembly.IsDynamic || assembly == typeof(Entry).Assembly) return false;
-        try
-        {
-            var resources = assembly.GetManifestResourceNames();
-            return resources.Contains("Aurora.Chinese.tsv") && resources.Contains("Aurora.Interface.tsv")
-                && resources.Contains("Aurora.ko_KR.game.json")
-                && assembly.GetName().Name != typeof(Entry).Assembly.GetName().Name;
-        }
-        catch (NotSupportedException) { return false; }
-    }
 
     public static void OnStandaloneLoad() => Initialize(Console.WriteLine);
 
     public static void Initialize(Action<string> log)
     {
         if (Interlocked.Exchange(ref started, 1) != 0) return;
-        Callable.From(() =>
+        // Let a bundled provider scheduled in this same startup batch claim the tree first.
+        // A provider introduced later can still take over through the release callback.
+        Callable.From(() => Callable.From(Attach).CallDeferred()).CallDeferred();
+        void Attach()
         {
             try
             {
-                // Another entry may still be waiting for its own deferred startup.
-                if (AppDomain.CurrentDomain.GetAssemblies().Any(Bundled)) return;
                 if (Engine.GetMainLoop() is SceneTree tree)
                     new LanguageHost(tree, log).Start();
                 else
+                {
+                    Interlocked.Exchange(ref started, 0);
                     log("Language startup skipped: no scene tree.");
+                }
             }
-            catch (Exception ex) { log($"Language startup failed: {ex}"); }
-        }).CallDeferred();
+            catch (Exception ex)
+            {
+                Interlocked.Exchange(ref started, 0);
+                log($"Language startup failed: {ex}");
+            }
+        }
     }
 
     private sealed class LanguageHost(SceneTree tree, Action<string> log)
@@ -52,42 +49,59 @@ public sealed class Entry
         private GameLanguages? languages;
         private Main? main;
         private object? state;
-        private PropertyInfo? gameProperty;
+        private Game? game;
+        private LocalizationOwner? owner;
         private string locale = "";
         private bool stopped;
         private const string Group = "aurora_language_options";
 
         internal void Start()
         {
-            AppDomain.CurrentDomain.AssemblyLoad += CheckOwner;
-            settings.Load();
-            languages = GameLanguages.Install(tree, settings, log);
-            GameTextPatches.Install(tree);
-            UI.CategoryButtonCleanup.Install(tree);
-            plain.Configure(tree, settings.Global.PlainPrompts);
-            tree.NodeAdded += Observe;
-            tree.ProcessFrame += Refresh;
-            Visit(tree.Root);
-            Refresh();
-        }
-
-        private void CheckOwner(object? sender, AssemblyLoadEventArgs args)
-        {
-            if (!Bundled(args.LoadedAssembly)) return;
-            // AssemblyLoad precedes the other entry's deferred initialization.
-            Callable.From(Release).CallDeferred();
+            owner = LocalizationOwner.Claim(tree.GetInstanceId(), typeof(Entry).Assembly, Release);
+            if (owner == null)
+            {
+                Interlocked.Exchange(ref started, 0);
+                log("Localization is already owned by another Aurora module.");
+                return;
+            }
+            try
+            {
+                tree.Root.TreeExiting += Release;
+                settings.Load();
+                languages = GameLanguages.Install(tree, settings, log);
+                GameTextPatches.Install(tree);
+                UI.CategoryButtonCleanup.Install(tree);
+                plain.Configure(tree, settings.Global.PlainPrompts);
+                tree.NodeAdded += Observe;
+                tree.ProcessFrame += Refresh;
+                Visit(tree.Root);
+                Refresh();
+            }
+            catch
+            {
+                Release();
+                throw;
+            }
         }
 
         private void Release()
         {
             if (stopped) return;
             stopped = true;
-            AppDomain.CurrentDomain.AssemblyLoad -= CheckOwner;
+            tree.Root.TreeExiting -= Release;
             tree.NodeAdded -= Observe;
             tree.ProcessFrame -= Refresh;
+            GameTextPatches.Release(tree);
+            UI.CategoryButtonCleanup.Release(tree);
             plain.Configure(tree, false);
             languages?.Release();
             foreach (var node in tree.GetNodesInGroup(Group)) node.QueueFree();
+            main = null;
+            game = null;
+            state = null;
+            owner?.Dispose();
+            owner = null;
+            Interlocked.Exchange(ref started, 0);
         }
 
         private void Visit(Node node)
@@ -133,6 +147,7 @@ public sealed class Entry
 
         private void Refresh()
         {
+            if (stopped) return;
             languages!.SyncSettings();
             string current = TranslationServer.GetLocale();
             if (locale != current)
@@ -145,10 +160,8 @@ public sealed class Entry
             if (!ReferenceEquals(state, next))
             {
                 state = next;
-                gameProperty = state?.GetType().GetProperty("Game",
-                    BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
+                game = state == null ? null : OptionalApi.Read<Game>(state, "Game");
             }
-            var game = gameProperty?.GetValue(state) as Game;
             languages.Names.Bind(game?.IsSaveLoaded == true ? game.Quests?.Quests : null);
         }
     }

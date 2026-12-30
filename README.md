@@ -29,7 +29,7 @@ Each Aurora module includes the shared startup component. Install modules in any
 
 ### Compatibility and feedback
 
-Windows x64 · Game 0.11.9-alpha.7 · Mod 0.1.1. Built against the Windows Steam game assemblies and tested on an isolated offline build. Steam Cloud sync has not been tested.
+Windows x64 · Game 0.11.9-alpha.7 · Latest download 0.1.1. Changes on the main branch are under review for a future release. We compile against Windows Steam assemblies and run integration tests in an isolated environment. Steam Cloud sync has not been tested.
 
 Translations were prepared with AI assistance and may need native-speaker edits. [Suggest a correction](https://github.com/transbot/Melvor2Aurora-Localization/issues) with the language, screen, current wording, suggested wording and context. Please hide personal details and character names in screenshots.
 
@@ -57,7 +57,7 @@ Translations were prepared with AI assistance and may need native-speaker edits.
 
 ### 兼容性与反馈
 
-Windows x64 · 游戏 0.11.9-alpha.7 · 模组 0.1.1。使用 Windows Steam 版游戏程序集编译，在隔离的离线构建中测试。尚未验证 Steam 云同步。
+Windows x64 · 游戏 0.11.9-alpha.7 · 当前下载版 0.1.1。主分支包含尚未发布的改动。使用 Windows Steam 版游戏程序集编译，在隔离环境中进行集成测试。尚未验证 Steam 云同步。
 
 译文使用了 AI 辅助，欢迎母语玩家[提交修订建议](https://github.com/transbot/Melvor2Aurora-Localization/issues)。请注明语言、所在界面、当前译文、建议译法和语境。截图请遮挡个人信息和角色名。
 
@@ -69,20 +69,28 @@ Native-speaker corrections and game updates come first. Future standalone ideas 
 
 ## Build / 源码构建
 
-Use a .NET SDK that targets net10.0, PowerShell 7, Python 3 and your own game files. Replace the sample path with your managed directory. [Rebuild and verify the nine v0.1.1 files](https://github.com/transbot/Melvor2Aurora-Localization/blob/main/docs/verify-v0.1.1.md).
+Use a .NET SDK that targets net10.0, PowerShell 7, Python 3.10 or later and your own game files. Replace the sample path with your managed directory. [Rebuild and verify the nine v0.1.1 files](https://github.com/transbot/Melvor2Aurora-Localization/blob/main/docs/verify-v0.1.1.md).
 
-需要支持 net10.0 的 .NET SDK、PowerShell 7、Python 3 和本机游戏文件。请将示例路径替换为本机游戏程序集目录。[重建并核验 v0.1.1 的九个文件](https://github.com/transbot/Melvor2Aurora-Localization/blob/main/docs/verify-v0.1.1.md)。
+需要支持 net10.0 的 .NET SDK、PowerShell 7、Python 3.10 或更新版本和本机游戏文件。请将示例路径替换为本机游戏程序集目录。[重建并核验 v0.1.1 的九个文件](https://github.com/transbot/Melvor2Aurora-Localization/blob/main/docs/verify-v0.1.1.md)。
 
 ```powershell
 pwsh -File ./build.ps1 -ManagedDir "C:\Games\Melvor Idle 2\data_GamesByMalcs.Melvor2_windows_x86_64"
 pwsh -File ./tests/install.ps1
 pwsh -File ./tests/modules.ps1
-python -X utf8 ./tests/test_checkout.py
+pwsh -File ./tests/runtime.ps1 -ManagedDir "C:\Games\Melvor Idle 2\data_GamesByMalcs.Melvor2_windows_x86_64"
+python -X utf8 -B -m unittest discover -s tests
 ```
 
-The optional `tests/native.ps1` regression starts a Windows .NET export in an isolated folder. It needs a self-contained, save-redirected offline build (`-OfflineManaged`), its original three language files (`-LocaleDir`) and the Godot 4.8 .NET Windows x64 release template (`-Template`). Never point this test at a live installation.
+The tests use temporary directories. They check module registration, both installation orders, rollback and the game startup method signature. The current source builds one installer with a file manifest. The installer stops if two copies of the same runtime version differ. Re-extract a complete, matching package if this happens.
 
-可选的 `tests/native.ps1` 回归测试会在隔离目录中启动 Windows .NET 导出版本。需要使用已重定向存档的自包含离线构建（`-OfflineManaged`）、原版三种语言的文件目录（`-LocaleDir`）和 Godot 4.8 .NET Windows x64 发布模板（`-Template`）。请勿将测试指向正在使用的游戏目录。
+测试使用临时目录，检查模块登记、两种安装顺序、失败回滚和游戏入口方法签名。当前源码只生成一个安装包，内含文件校验清单。同版本启动组件的内容不一致时，安装会停止。遇到这种情况，请重新解压完整且版本匹配的安装包。
 
-[MIT](LICENSE) · Unofficial community add-on. Game content and trademarks belong to their respective owners.
-非官方社区模组。游戏内容和商标归各自权利人所有。
+## Contributions and rights / 参与修订与权利说明
+
+Review proposed catalogue changes before merging. Include the language, location in the game and suggested wording. Please keep account details and save data out of reports. A validation check covers text keys, plural forms and formatting. Native speakers still need to review meaning and tone.
+
+合并语言资源修订前，请核对游戏语境。反馈时请附语言、出现位置和建议译法，隐去账号信息和存档数据。自动检查覆盖文本键、复数形式和格式，语义与语气仍需母语玩家审校。
+
+[MIT](LICENSE) applies to the project's own code. The correction tables quote game messages. The additional language packs contain community translations based on game text. The game, original text, trademarks and third-party artwork remain with their respective rights holders. Check the rights to translations and cover artwork separately before reusing them. This is an unofficial community add-on.
+
+本项目自编代码采用 [MIT 许可证](LICENSE)。勘误表引用游戏原文，补充语言包包含基于游戏文本制作的社区译文。游戏、原文、商标及第三方美术素材的权利归各自权利人所有。复用译文和封面图前，请分别核实授权。本项目为非官方社区模组。

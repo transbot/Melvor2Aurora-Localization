@@ -9,6 +9,10 @@ dotnet build "$PSScriptRoot\AuroraProbe.Core.csproj" -c Release -v:q
 if ($LASTEXITCODE) { throw 'Could not build test module.' }
 $probe = "$PSScriptRoot\bin\Release\net10.0\AuroraProbe.Core.dll"
 Copy-Item "$primary\*.cmd", "$primary\manage.ps1", "$primary\*.Bootstrapper.dll", $probe $package
+. "$PSScriptRoot\fixture.ps1"
+Write-ProbeManifest $package
+& dotnet $probe
+if ($LASTEXITCODE) { throw 'Owner tests failed' }
 
 function Assert-ModuleRun([string]$Dir, [int]$Expected) {
     $output = & dotnet $probe $Dir 2>&1

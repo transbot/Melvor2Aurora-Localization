@@ -1,0 +1,15 @@
+{
+  "Chinese.tsv": "5016aad55a2cb8ea7b36133176106a8168ffa56cde2237ba4d66366000c560e9",
+  "English.tsv": "ba1a7aa9d6e58dcb2e5e4f293be0802a5ea01c455b9f82d5f65b522b01b4ad37",
+  "Interface.tsv": "c92f6c09484d6501b53a70cbd96a0973f1f343339b6ed9e87741e4ede88188aa",
+  "de_DE.game.json": "7e8d10309443e915a06aab5044406048f2c62dfe0dfe89fbe2af2d9f21331c50",
+  "es_ES.game.json": "c7020aca41ed84d3a9dd521d1876088cf9e0aa333faaaec70b9ff0560406c40d",
+  "fr_FR.game.json": "0e05cc7296f03b8588b68ebeb748d0cf1f5560d41cf2ccf96d5913976e2d879b",
+  "it_IT.game.json": "4f139563233939d4f419375ebe15e7acf95cea9273fee38de1259bc93af575b7",
+  "ja_JP.game.json": "7a013b316cffbc92afe4ea7ab74b945a5306c5c571b72d13895d02d6072f14cd",
+  "ko_KR.game.json": "49e34f470ba22d29402d85802d364620bcec104412e9fd5f82eb3f366d218173",
+  "pt_BR.game.json": "9ed76c82a5f74aefd55f2af3726467259a1cbb91a65d21d7092b1c2f7af196b4",
+  "pt_PT.game.json": "8d022f5afe32881b0f00b2db57135e779d1374e635b715645b76e8ae7bc4b137",
+  "ru_RU.game.json": "3881d3efb66425e596c374337945d157e7fbaa23c70a332b2a8f5ec63bcb380d",
+  "tr_TR.game.json": "db8a6e74fb7e26b9f8f85a05d60175fe15658be59cb21ca457eebbd280a72e25"
+}
