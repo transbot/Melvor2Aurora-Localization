@@ -17,3 +17,4 @@ MelvorBase.json
 *.html
 
 !media/cover.png
+!media/screenshots/*.png

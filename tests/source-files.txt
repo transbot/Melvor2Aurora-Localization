@@ -14,6 +14,14 @@ installer/package.ps1
 installer/uninstall.cmd
 media/aurora.svg
 media/cover.png
+media/screenshots/01-Language-Selection.png
+media/screenshots/02-Japanese-Quests.png
+media/screenshots/03-Korean-Woodcutting.png
+media/screenshots/04-German-Combat.png
+media/screenshots/05-French-Fletching.png
+media/screenshots/06-Spanish-Mining.png
+media/screenshots/07-Simplified-Chinese-Plain-Prompts.png
+media/screenshots/08-Brazilian-Portuguese-Settings.png
 src/Aurora.Bootstrapper/Aurora.Bootstrapper.csproj
 src/Aurora.Bootstrapper/BootstrapperMain.cs
 src/Aurora.Bootstrapper/Directory.Build.props

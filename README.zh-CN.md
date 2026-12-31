@@ -3,7 +3,7 @@
 # Melvor2Aurora-Localization
 
 **01 / Localization & Plain Prompts · 多语言与简洁提示 · v0.1.2**
-[English](#english) · [简体中文](#简体中文) · [Downloads / 下载](https://github.com/transbot/Melvor2Aurora-Localization/releases/latest) · [Source / 源码](https://github.com/transbot/Melvor2Aurora-Localization)
+[English](#english) · [简体中文](#简体中文) · [Screenshots / 游戏截图](#游戏截图) · [Downloads / 下载](https://github.com/transbot/Melvor2Aurora-Localization/releases/latest) · [Source / 源码](https://github.com/transbot/Melvor2Aurora-Localization)
 
 ## 简体中文
 
@@ -12,6 +12,31 @@
 **新增语言** · 法语、意大利语、德语、西班牙语、日语、韩语、葡萄牙语（葡萄牙和巴西）、俄语、土耳其语。
 
 每套语言包匹配游戏 0.11.9-alpha.7 的 11,916 条文本。游戏已提供的语言优先。模组还会根据角色名调整韩语助词和土耳其语词尾，为长标签换行，并在中文界面保留 K/M/B/T 数量缩写。偏好设置单独保存。
+
+### 游戏截图
+
+截图来自 v0.1.1，点击图片可查看原图。 [在 GitHub 查看图集](https://github.com/transbot/Melvor2Aurora-Localization/tree/main/media/screenshots)
+
+| 语言选择 · 13 种语言 | 简体中文 · 简洁提示 |
+| :---: | :---: |
+| [![首次启动时的语言选择菜单，列出全部 13 种语言](media/screenshots/01-Language-Selection.png)](media/screenshots/01-Language-Selection.png) | [![简体中文设置中，语言页面下方已勾选简洁提示（隐藏玩笑）](media/screenshots/07-Simplified-Chinese-Plain-Prompts.png)](media/screenshots/07-Simplified-Chinese-Plain-Prompts.png) |
+
+| 日语 · 任务 | 韩语 · 伐木 |
+| :---: | :---: |
+| [![日语任务目标和剧情对话](media/screenshots/02-Japanese-Quests.png)](media/screenshots/02-Japanese-Quests.png) | [![韩语伐木界面的树种与奖励](media/screenshots/03-Korean-Woodcutting.png)](media/screenshots/03-Korean-Woodcutting.png) |
+
+<details>
+<summary>展开更多截图 · 战斗、弓箭制作、采矿与语言设置</summary>
+
+| 德语 · 战斗 | 法语 · 弓箭制作 |
+| :---: | :---: |
+| [![德语战斗属性与装备栏](media/screenshots/04-German-Combat.png)](media/screenshots/04-German-Combat.png) | [![法语弓箭制作配方和材料](media/screenshots/05-French-Fletching.png)](media/screenshots/05-French-Fletching.png) |
+
+| 西班牙语 · 采矿 | 巴西葡萄牙语 · 语言设置 |
+| :---: | :---: |
+| [![西班牙语采矿奖励与解锁条件](media/screenshots/06-Spanish-Mining.png)](media/screenshots/06-Spanish-Mining.png) | [![语言设置中选中了巴西葡萄牙语](media/screenshots/08-Brazilian-Portuguese-Settings.png)](media/screenshots/08-Brazilian-Portuguese-Settings.png) |
+
+</details>
 
 ### Windows 安装
 
@@ -31,7 +56,7 @@
 
 ### 兼容性与反馈
 
-Windows x64 · 游戏 0.11.9-alpha.7 · 当前下载版 0.1.1。主分支包含尚未发布的改动。使用 Windows Steam 版游戏程序集编译，在隔离环境中进行集成测试。尚未验证 Steam 云同步。
+Windows x64 · 游戏 0.11.9-alpha.7 · [下载最新版](https://github.com/transbot/Melvor2Aurora-Localization/releases/latest)。使用 Windows Steam 版游戏程序集编译，在隔离环境中进行集成测试。尚未验证 Steam 云同步。
 
 译文使用了 AI 辅助，欢迎母语玩家[提交修订建议](https://github.com/transbot/Melvor2Aurora-Localization/issues)。请注明语言、所在界面、当前译文、建议译法和语境。截图请遮挡个人信息和角色名。
 
@@ -61,7 +86,7 @@ Each Aurora module includes the shared startup component. Install modules in any
 
 ### Compatibility and feedback
 
-Windows x64 · Game 0.11.9-alpha.7 · Latest download 0.1.1. Changes on the main branch are under review for a future release. We compile against Windows Steam assemblies and run integration tests in an isolated environment. Steam Cloud sync has not been tested.
+Windows x64 · Game 0.11.9-alpha.7 · [Latest download](https://github.com/transbot/Melvor2Aurora-Localization/releases/latest). We compile against Windows Steam assemblies and run integration tests in an isolated environment. Steam Cloud sync has not been tested.
 
 Translations were prepared with AI assistance and may need native-speaker edits. [Suggest a correction](https://github.com/transbot/Melvor2Aurora-Localization/issues) with the language, screen, current wording, suggested wording and context. Please hide personal details and character names in screenshots.
 
