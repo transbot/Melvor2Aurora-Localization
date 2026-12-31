@@ -6,8 +6,13 @@ for action in ("install","uninstall"):
 script=(root/"installer/manage.ps1").read_text(encoding="utf-8-sig")
 assert "else { 'Q' }" in script, "empty input must not change all installations"
 assert "请选择目录" in script and "Select target" in script
+import xml.etree.ElementTree as ET
+version = ET.parse(root/"Directory.Build.props").findtext("./PropertyGroup/Version")
+project = "https://github.com/transbot/Melvor2Aurora-Localization"
 for name in ["README.md","README.zh-CN.md"]:
     text=(root/name).read_text()
+    assert f"v{version}" in text.split("## ",1)[0], "Show the current version in both guides"
+    assert f"]({project}/releases/latest)" in text and f"]({project})" in text, "Link the installer and source"
     assert "多语言" in text and "Localization" in text and "100%" not in text
 import re
 legacy = re.compile(r"mml|Melvor\s*Mod\s*Loader", re.I)
