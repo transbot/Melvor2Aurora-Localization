@@ -1,4 +1,5 @@
 """Run both release checks from a checkout whose parents resemble generated output."""
+import re
 import shutil
 import subprocess
 import sys
@@ -42,6 +43,15 @@ class CheckoutPaths(unittest.TestCase):
         result = self.run_check("release.py")
         self.assertNotEqual(result.returncode, 0)
         self.assertIn(probe.name, result.stderr)
+
+    def test_both_guides_link_each_gallery_image_at_full_size(self):
+        gallery = self.repo / "media/screenshots"
+        images = {p.relative_to(self.repo).as_posix() for p in gallery.glob("*.png")}
+        self.assertTrue(images, "Missing in-game screenshots")
+        for guide in ("README.md", "README.zh-CN.md"):
+            text = (self.repo / guide).read_text(encoding="utf8")
+            links = re.findall(r"\[!\[[^\]\n]+\]\((media/screenshots/[^)]+\.png)\)\]\(\1\)", text)
+            self.assertCountEqual(links, images, guide)
 
     def test_output_tracked_inside_the_project_is_rejected(self):
         probe = self.repo / "dist" / "ShouldNeverShip.cs"

@@ -3,7 +3,7 @@
 # Melvor2Aurora-Localization
 
 **01 / Localization & Plain Prompts · 多语言与简洁提示 · v0.1.2**
-[English](#english) · [简体中文](#简体中文) · [Downloads / 下载](https://github.com/transbot/Melvor2Aurora-Localization/releases/latest) · [Source / 源码](https://github.com/transbot/Melvor2Aurora-Localization)
+[English](#english) · [简体中文](#简体中文) · [Screenshots / 游戏截图](#screenshots) · [Downloads / 下载](https://github.com/transbot/Melvor2Aurora-Localization/releases/latest) · [Source / 源码](https://github.com/transbot/Melvor2Aurora-Localization)
 
 ## English
 
@@ -12,6 +12,31 @@ Add ten languages to **Melvor Idle 2** and improve the built-in English and Chin
 **Added languages** · Français · Italiano · Deutsch · Español · 日本語 · 한국어 · Português (Portugal) · Português (Brasil) · Русский · Türkçe
 
 Each pack matches 11,916 entries in game version 0.11.9-alpha.7. Official languages take priority. The mod adjusts Korean particles and Turkish suffixes around character names, wraps longer labels, and keeps compact K/M/B/T units in Chinese. It stores preferences separately from character saves.
+
+### Screenshots
+
+Captured with v0.1.1. Select an image to view it at full size. [Gallery on GitHub](https://github.com/transbot/Melvor2Aurora-Localization/tree/main/media/screenshots)
+
+| Language selection · 13 languages | 简体中文 · Plain Prompts |
+| :---: | :---: |
+| [![The first launch menu lists all 13 languages](media/screenshots/01-Language-Selection.png)](media/screenshots/01-Language-Selection.png) | [![Plain Prompts enabled at the bottom of Settings → Language in Simplified Chinese](media/screenshots/07-Simplified-Chinese-Plain-Prompts.png)](media/screenshots/07-Simplified-Chinese-Plain-Prompts.png) |
+
+| 日本語 · Quests | 한국어 · Woodcutting |
+| :---: | :---: |
+| [![Quest objectives and dialogue in Japanese](media/screenshots/02-Japanese-Quests.png)](media/screenshots/02-Japanese-Quests.png) | [![Trees and woodcutting rewards in Korean](media/screenshots/03-Korean-Woodcutting.png)](media/screenshots/03-Korean-Woodcutting.png) |
+
+<details>
+<summary>More screenshots · Combat, Fletching, Mining and language settings</summary>
+
+| Deutsch · Combat | Français · Fletching |
+| :---: | :---: |
+| [![Combat stats and equipment in German](media/screenshots/04-German-Combat.png)](media/screenshots/04-German-Combat.png) | [![Fletching recipes and materials in French](media/screenshots/05-French-Fletching.png)](media/screenshots/05-French-Fletching.png) |
+
+| Español · Mining | Português (Brasil) · Settings |
+| :---: | :---: |
+| [![Mining rewards and unlock requirements in Spanish](media/screenshots/06-Spanish-Mining.png)](media/screenshots/06-Spanish-Mining.png) | [![Brazilian Portuguese selected in the language settings](media/screenshots/08-Brazilian-Portuguese-Settings.png)](media/screenshots/08-Brazilian-Portuguese-Settings.png) |
+
+</details>
 
 ### Install on Windows
 
@@ -31,7 +56,7 @@ Each Aurora module includes the shared startup component. Install modules in any
 
 ### Compatibility and feedback
 
-Windows x64 · Game 0.11.9-alpha.7 · Latest download 0.1.1. Changes on the main branch are under review for a future release. We compile against Windows Steam assemblies and run integration tests in an isolated environment. Steam Cloud sync has not been tested.
+Windows x64 · Game 0.11.9-alpha.7 · [Latest download](https://github.com/transbot/Melvor2Aurora-Localization/releases/latest). We compile against Windows Steam assemblies and run integration tests in an isolated environment. Steam Cloud sync has not been tested.
 
 Translations were prepared with AI assistance and may need native-speaker edits. [Suggest a correction](https://github.com/transbot/Melvor2Aurora-Localization/issues) with the language, screen, current wording, suggested wording and context. Please hide personal details and character names in screenshots.
 
@@ -61,7 +86,7 @@ Translations were prepared with AI assistance and may need native-speaker edits.
 
 ### 兼容性与反馈
 
-Windows x64 · 游戏 0.11.9-alpha.7 · 当前下载版 0.1.1。主分支包含尚未发布的改动。使用 Windows Steam 版游戏程序集编译，在隔离环境中进行集成测试。尚未验证 Steam 云同步。
+Windows x64 · 游戏 0.11.9-alpha.7 · [下载最新版](https://github.com/transbot/Melvor2Aurora-Localization/releases/latest)。使用 Windows Steam 版游戏程序集编译，在隔离环境中进行集成测试。尚未验证 Steam 云同步。
 
 译文使用了 AI 辅助，欢迎母语玩家[提交修订建议](https://github.com/transbot/Melvor2Aurora-Localization/issues)。请注明语言、所在界面、当前译文、建议译法和语境。截图请遮挡个人信息和角色名。
 
