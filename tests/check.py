@@ -1,7 +1,9 @@
-"""Validate the checked-out catalogue, optional single-commit proposal and built ZIP."""
+"""Validate the checked-out catalogue, optional catalogue-only commit and built ZIP."""
 import argparse
 import hashlib
 import json
+import os
+import tempfile
 from pathlib import Path
 import re
 import subprocess
@@ -49,15 +51,16 @@ def sources():
                 require(relative.as_posix() in allowed, f"unexpected source {relative}")
 
 
-def check_contents(read):
+def check_contents(read, *, refresh=False):
     data = {path:read(path) for path in resources}
-    require(read(MANIFEST) == manifest(data), "catalogue hash mismatch")
+    computed = manifest(data)
+    require(refresh or read(MANIFEST) == computed, "catalogue hash mismatch")
     texts = {Path(path).name:value.decode("utf8") for path,value in data.items()}
     validate(texts,interface=True)
-    return table(texts[UI])[1]
+    return table(texts[UI])[1], computed
 
 
-def verify_proposal(base):
+def verify_catalogue_commit(base):
     require(re.fullmatch("[0-9a-f]{40}",base), "expected full public base")
     require(git("show","-s","--format=%P","HEAD").decode().strip() == base, "stale or multiple parents")
     diff = git("diff","--no-renames","--raw","-z",base,"HEAD").decode().split("\0")[:-1]
@@ -69,9 +72,9 @@ def verify_proposal(base):
             "only existing catalogues and their manifest may change")
     def committed(path):
         raw = git("show","HEAD:"+path)
-        require(raw == (root/path).read_bytes().replace(b"\r\n",b"\n"), "checkout differs from proposal")
+        require(raw == (root/path).read_bytes().replace(b"\r\n",b"\n"), "checkout differs from commit")
         return raw
-    rows = check_contents(committed)
+    rows, _ = check_contents(committed)
     previous = table(git("show",base+":"+TARGET+"/"+UI).decode())[1]
     require(all(rows[key] == previous[key] for key in LOCAL_KEYS), "standalone settings changed")
 
@@ -108,18 +111,33 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("output",nargs="?",type=Path)
     parser.add_argument("archive",nargs="?",type=Path)
-    parser.add_argument("--sync-base")
+    parser.add_argument("--catalogue-base", help="Optional parent for a translation-only commit")
+    parser.add_argument("--update-manifest", action="store_true", help="Validate local edits and refresh the catalogue hashes")
     args = parser.parse_args()
     sources()
-    if args.sync_base:
-        verify_proposal(args.sync_base)
-    rows = check_contents(lambda path:(root/path).read_bytes().replace(b"\r\n",b"\n"))
+    if args.update_manifest:
+        require(not os.environ.get("GITHUB_ACTIONS"), "manifest editing is for local use")
+        require(not args.output and not args.catalogue_base, "use --update-manifest as a standalone command")
+    if args.catalogue_base:
+        verify_catalogue_commit(args.catalogue_base)
+    rows, computed = check_contents(lambda path:(root/path).read_bytes().replace(b"\r\n",b"\n"),
+                                    refresh=args.update_manifest)
     used = set()
     for file in core.rglob("*.cs"):
         if {"bin","obj"}.intersection(file.relative_to(core).parts):
             continue
         used.update(re.findall(r'"((?:plain|scene|language)\.[a-z_]+)"', file.read_text(encoding="utf8")))
     require(used==rows.keys(), "interface keys differ")
+    if args.update_manifest:
+        path = root/MANIFEST
+        if path.read_bytes() != computed:
+            with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as file:
+                temporary = Path(file.name)
+            try:
+                temporary.write_bytes(computed)
+                temporary.replace(path)
+            finally:
+                temporary.unlink(missing_ok=True)
     if args.output:
         verify_package(args.output.absolute(), args.archive.absolute() if args.archive else None)
     print("PASS catalogue contract, exact UI keys and release boundaries")

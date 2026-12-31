@@ -1,5 +1,7 @@
 using System;
 using System.Linq;
+using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using Aurora.Shared;
 using GamesByMalcs.Melvor2.Components.Loadouts;
 using GamesByMalcs.Melvor2.Components.ToolbeltEquipping;
@@ -22,17 +24,56 @@ public static class GameTextPatches
     private static SceneTree? installedTree;
     private const string Installed = "aurora_game_text_patches";
 
+    private static readonly List<(Translation Pack, string Key, string Context, string Old, string Value)> Edits = new();
+    // A release must reach live views without keeping discarded scenes alive.
+    private static readonly ConditionalWeakTable<Node, List<Action>> Cleanups = new();
+
+    internal static void OnRelease(Node node, Action cleanup) => Cleanups.GetOrCreateValue(node).Add(cleanup);
+
+    private static string Read(Translation pack, string key, string context) =>
+        context == "PluralName" ? pack.GetPluralMessage(key, key, 1, context).ToString()
+                                : pack.GetMessage(key, context).ToString();
+
+    private static void Write(Translation pack, string key, string context, string text)
+    {
+        if (text.Length == 0) pack.EraseMessage(key, context);
+        else if (context == "PluralName") pack.AddPluralMessage(key, new[] { text }, context);
+        else pack.AddMessage(key, text, context);
+    }
+
+    internal static void Replace(Translation pack, string key, string value, string context = "")
+    {
+        string previous = Read(pack, key, context);
+        if (previous == value) return;
+        Edits.Add((pack, key, context, previous, value));
+        Write(pack, key, context, value);
+    }
+
     internal static void Release(SceneTree tree)
     {
         if (!ReferenceEquals(installedTree, tree)) return;
         installedTree = null;
         tree.NodeAdded -= OnNodeAdded;
         tree.RemoveMeta(Installed);
+        foreach (var (node, actions) in Cleanups)
+            if (GodotObject.IsInstanceValid(node))
+                for (int index = actions.Count - 1; index >= 0; --index) actions[index]();
+        Cleanups.Clear();
+        for (int index = Edits.Count - 1; index >= 0; --index)
+        {
+            var (pack, key, context, old, value) = Edits[index];
+            if (GodotObject.IsInstanceValid(pack) && Read(pack, key, context) == value)
+                Write(pack, key, context, old);
+        }
+        Edits.Clear();
     }
 
     public static void Install(SceneTree tree)
     {
         if (tree.HasMeta(Installed)) return;
+        installedTree = tree;
+        tree.SetMeta(Installed, true);
+        tree.NodeAdded += OnNodeAdded;
         foreach (string code in TranslationServer.GetLoadedLocales())
         {
             Translation? resource = TranslationServer.FindTranslations(code, exact: true).FirstOrDefault();
@@ -42,7 +83,7 @@ public static class GameTextPatches
             if (english)
                 foreach (var (key, text) in NativeSheet.English.Value)
                     if (resource.GetMessage(key).ToString() == key)
-                        resource.AddMessage(key, text);
+                        Replace(resource, key, text);
             bool traditional = code.Contains("TW", StringComparison.OrdinalIgnoreCase)
                 || code.Contains("Hant", StringComparison.OrdinalIgnoreCase);
             // Unknown locales keep the installed wording rather than the English UI fallback.
@@ -51,7 +92,7 @@ public static class GameTextPatches
             void Scene(string key, string template, string source)
             {
                 string text = supported ? TextCatalog.TForLanguage(language, template) : resource.GetMessage(source).ToString();
-                resource.AddMessage(key, string.IsNullOrEmpty(text) ? source : text);
+                Replace(resource, key, string.IsNullOrEmpty(text) ? source : text);
             }
 
             Scene(FarmClear, "scene.crop", "Clear");
@@ -61,9 +102,6 @@ public static class GameTextPatches
             if (!code.StartsWith("zh", StringComparison.OrdinalIgnoreCase)) continue;
             ChineseCorrections.Install(resource, traditional);
         }
-        installedTree = tree;
-        tree.SetMeta(Installed, true);
-        tree.NodeAdded += OnNodeAdded;
         Visit(tree.Root);
 
         // Editing a loaded translation does not notify already visible controls.
@@ -82,7 +120,7 @@ public static class GameTextPatches
             string sceneKey = key.Replace("\\\n", "\\n");
             if (!string.IsNullOrEmpty(resource.GetMessage(sceneKey))) continue;
             string value = resource.GetMessage(key);
-            if (value.Length > 0) resource.AddMessage(sceneKey, value.Replace("\\\n", "\n"));
+            if (value.Length > 0) Replace(resource, sceneKey, value.Replace("\\\n", "\n"));
         }
     }
 
@@ -101,6 +139,13 @@ public static class GameTextPatches
     {
         if (owner.HasMeta("aurora_loadout")) return;
         owner.SetMeta("aurora_loadout", true);
+        bool active = true;
+        OnRelease(owner, () =>
+        {
+            active = false;
+            owner.RemoveMeta("aurora_loadout");
+            owner.Ready -= Bind;
+        });
         void Bind()
         {
             bool menu = owner is LoadoutSelectMenu;
@@ -115,7 +160,7 @@ public static class GameTextPatches
             }
             void Sync()
             {
-                if (!GodotObject.IsInstanceValid(owner) || !owner.IsInsideTree() || !GodotObject.IsInstanceValid(display)) return;
+                if (!active || !GodotObject.IsInstanceValid(owner) || !owner.IsInsideTree() || !GodotObject.IsInstanceValid(display)) return;
                 var slot = menu ? OptionalApi.Read<LoadoutComponent>(owner, "Component")?.CurrentLoadout
                     : OptionalApi.Read<ActiveLoadoutSlot>(owner, "Loadout");
                 if (slot == null) { Stop(); return; }
@@ -134,6 +179,17 @@ public static class GameTextPatches
             owner.TreeEntered += Sync;
             display.MinimumSizeChanged += Sync;
             display.VisibilityChanged += Sync;
+            var previousMode = display.AutoTranslateMode;
+            OnRelease(owner, () =>
+            {
+                Stop();
+                owner.TreeExiting -= Stop;
+                owner.TreeEntered -= Sync;
+                if (!GodotObject.IsInstanceValid(display)) return;
+                display.MinimumSizeChanged -= Sync;
+                display.VisibilityChanged -= Sync;
+                display.AutoTranslateMode = previousMode;
+            });
             Sync();
             // A pooled button is bound immediately after entering the tree.
             Callable.From(Sync).CallDeferred();
@@ -146,16 +202,21 @@ public static class GameTextPatches
     {
         if (clock.HasMeta("aurora_clock")) return;
         clock.SetMeta("aurora_clock", true);
+        bool active = true;
+        string? previous = null;
+        string? applied = null;
         const string suffix = @"h\:mm tt";
         const string prefix = @"tt h\:mm";
         void Apply()
         {
-            if (!GodotObject.IsInstanceValid(clock) || !clock.IsInsideTree()) return;
+            if (!active || !GodotObject.IsInstanceValid(clock) || !clock.IsInsideTree()) return;
             // The original binds the clock after adding it to the tree. Leave the
             // player's 24-hour setting, other date controls and custom formats alone.
             if (clock.DateTimeFormat != suffix && clock.DateTimeFormat != prefix) return;
             var language = Locale.Current.TwoLetterISOLanguageName;
-            clock.DateTimeFormat = language is "zh" or "ja" or "ko" or "tr" ? prefix : suffix;
+            if (clock.DateTimeFormat != applied) previous = clock.DateTimeFormat;
+            applied = language is "zh" or "ja" or "ko" or "tr" ? prefix : suffix;
+            clock.DateTimeFormat = applied;
         }
 
         var user = LocalSettingsManager.User;
@@ -167,11 +228,23 @@ public static class GameTextPatches
             settings.Use24HourClockChanged += Schedule;
             Callable.From(Apply).CallDeferred();
         }
-        clock.TreeExiting += () =>
+        void Detach()
         {
             user.LanguageChanged -= Schedule;
             settings.Use24HourClockChanged -= Schedule;
-        };
+        }
+        clock.TreeExiting += Detach;
+        OnRelease(clock, () =>
+        {
+            active = false;
+            Detach();
+            clock.TreeExiting -= Detach;
+            clock.TreeEntered -= Attach;
+            clock.Draw -= Apply;
+            clock.MinimumSizeChanged -= Apply;
+            clock.RemoveMeta("aurora_clock");
+            if (previous != null && clock.DateTimeFormat == applied) clock.DateTimeFormat = previous;
+        });
         clock.TreeEntered += Attach;
         // A view may be rebound after it has already entered the scene.
         // TranslationServer.SetLocale can also refresh the header without
@@ -198,13 +271,22 @@ public static class GameTextPatches
         if (node is GamesByMalcs.Melvor2.Entities.Bank.BankActiveView bank) BankTabLabels.Watch(bank);
         if (node is Label feed && feed.Name == "FoodTitle" && feed.Text == "Food" &&
             feed.Owner is GamesByMalcs.Melvor2.Entities.Ranching.RanchingEnclosureView)
+        {
             feed.Text = AnimalFeed;
+            OnRelease(feed, () => { if (feed.Text == AnimalFeed) feed.Text = "Food"; });
+        }
         if (node is HoldForActionButton button)
         {
             if (button.Name == "SellAnimalButton" && button.PressActionText == "Yeet Animal") PlainPrompts.Watch(button);
-            if (button.Name == "ClearPlotButton" && button.PressActionText == "Clear") button.PressActionText = FarmClear;
-            if (button.Name == "WaterButton" && button.PressActionText == "Water") button.PressActionText = FarmWater;
-            if (button.Name == "UpgradeButton" && button.PressActionText == "Upgrade") button.PressActionText = UpgradeItem;
+            void Caption(string name, string source, string key)
+            {
+                if (button.Name != name || button.PressActionText != source) return;
+                button.PressActionText = key;
+                OnRelease(button, () => { if (button.PressActionText == key) button.PressActionText = source; });
+            }
+            Caption("ClearPlotButton", "Clear", FarmClear);
+            Caption("WaterButton", "Water", FarmWater);
+            Caption("UpgradeButton", "Upgrade", UpgradeItem);
         }
         if (node is not PostfixNumberLabel label || label.Name != "QuantityLabel" ||
             label.GetParent() is not Control anchor || anchor.GetParent() is not ToolbeltSlotView slot ||
@@ -215,7 +297,8 @@ public static class GameTextPatches
         label.SetMeta(WidthHook, true);
         // The quantity straddles the metal frame and the item icon. Give just
         // this label a backing, leaving the shared font and other counters alone.
-        label.AddThemeStyleboxOverride("normal", new StyleBoxFlat
+        var previousBox = label.HasThemeStyleboxOverride("normal") ? label.GetThemeStylebox("normal") : null;
+        var background = new StyleBoxFlat
         {
             BgColor = new Color(0.04f, 0.045f, 0.055f, 0.87f),
             ContentMarginLeft = 2,
@@ -224,7 +307,8 @@ public static class GameTextPatches
             CornerRadiusTopRight = 3,
             CornerRadiusBottomLeft = 3,
             CornerRadiusBottomRight = 3
-        });
+        };
+        label.AddThemeStyleboxOverride("normal", background);
         float baseWidth = slot.CustomMinimumSize.X;
         float innerWidth = anchor.CustomMinimumSize.X;
         void FitQuantity()
@@ -235,6 +319,21 @@ public static class GameTextPatches
             anchor.CustomMinimumSize = new Vector2(MathF.Max(innerWidth, width), anchor.CustomMinimumSize.Y);
             slot.CustomMinimumSize = new Vector2(MathF.Max(baseWidth, width), slot.CustomMinimumSize.Y);
         }
+        OnRelease(label, () =>
+        {
+            label.MinimumSizeChanged -= FitQuantity;
+            label.Ready -= FitQuantity;
+            label.RemoveMeta(WidthHook);
+            if (label.GetThemeStylebox("normal") == background)
+            {
+                if (previousBox == null) label.RemoveThemeStyleboxOverride("normal");
+                else label.AddThemeStyleboxOverride("normal", previousBox);
+            }
+            if (GodotObject.IsInstanceValid(anchor))
+                anchor.CustomMinimumSize = new Vector2(innerWidth, anchor.CustomMinimumSize.Y);
+            if (GodotObject.IsInstanceValid(slot))
+                slot.CustomMinimumSize = new Vector2(baseWidth, slot.CustomMinimumSize.Y);
+        });
         label.MinimumSizeChanged += FitQuantity;
         if (label.IsNodeReady()) FitQuantity();
         else label.Ready += FitQuantity;

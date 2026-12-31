@@ -25,6 +25,8 @@
 
 每个 Aurora 模块都自带共享启动组件。各模块分开解压，安装顺序不限。更新时，退出游戏后运行新版的 `install.cmd`。卸载本模块前，请先切回游戏内置语言，退出游戏后运行本模块的 `uninstall.cmd`。其他已登记的模块仍可使用，最后一个模块卸载时会一并移除共享启动组件。游戏用户数据目录中的 `mods/aurora_languages/settings.json` 会保留。
 
+**从本分支构建的安装包支持修复。** 游戏更新后若缺少 Aurora 启动文件，请退出游戏，用当初安装的完整包重新安装。安装程序会核对登记记录，只补回与记录一致的启动 DLL。也可以直接卸载本模块。若提示其他模块仍缺少启动文件，请用保留模块的原安装包重新安装。已有文件被改动或登记记录丢失时，请先保留现场并查看报错。 已发布的 v0.1.1 安装包尚无这项修复。
+
 **从 0.1.0 升级？** 请先按原安装方式卸载旧版。若游戏已由其他加载器启动，安装程序会停止并保留原文件。请勿手动删除游戏文件或覆盖 `override.cfg`。
 
 ### 兼容性与反馈
@@ -52,6 +54,8 @@ Prefer Command Prompt? In the extracted folder, run `install.cmd "C:\Games\Melvo
 ### Update or uninstall
 
 Each Aurora module includes the shared startup component. Install modules in any order, each from its own folder. To update, close the game and run the new package’s `install.cmd`. To remove this module, switch to a built-in language, exit the game and run its `uninstall.cmd`. Other registered modules keep working. The last uninstall removes the shared component. Preferences remain in `mods/aurora_languages/settings.json` under the game’s user data directory.
+
+**Recovery in builds from this source tree.** If Aurora startup files go missing after a game update, close the game and run the installer again from the same complete package. It can restore a missing startup DLL when its fingerprint matches the installation record. If you prefer to remove the module, run the uninstaller. Reinstall any remaining module if prompted. If existing files have changed or the registration is missing, keep the files and check the error before proceeding. The original v0.1.1 download predates this fix.
 
 **Upgrading from 0.1.0?** Remove that version using its original installation method first. If another loader controls game startup, the installer stops without replacing it. Do not delete game files or overwrite `override.cfg` by hand.
 
@@ -86,6 +90,16 @@ The tests use temporary directories. They check module registration, both instal
 测试使用临时目录，检查模块登记、两种安装顺序、失败回滚和游戏入口方法签名。当前源码只生成一个安装包，内含文件校验清单。同版本启动组件的内容不一致时，安装会停止。遇到这种情况，请重新解压完整且版本匹配的安装包。
 
 ## Contributions and rights / 参与修订与权利说明
+
+Edit translations in this repository under [Localization/Packs](src/AuroraLanguages.Core/Localization/Packs). Keep keys, placeholders and plural forms intact. Run the following from the project root with Python 3.10 or later. The first command validates your edits and updates the file list in `docs/catalogue-sha256.json`. Review the diff and include that file with your translation in a pull request. The checks on GitHub are read-only.
+
+请在本仓库的 [Localization/Packs](src/AuroraLanguages.Core/Localization/Packs) 中修订译文。保留原有的键、占位符和复数形式。在项目根目录用 Python 3.10 或更高版本运行下列命令。第一条命令会在校验通过后更新 `docs/catalogue-sha256.json`。请核对差异，将清单和译文一起提交到 PR。GitHub 只运行检查。
+
+```shell
+python -X utf8 -B tests/check.py --update-manifest
+python -X utf8 -B tests/check.py
+git diff
+```
 
 Review proposed catalogue changes before merging. Include the language, location in the game and suggested wording. Please keep account details and save data out of reports. A validation check covers text keys, plural forms and formatting. Native speakers still need to review meaning and tone.
 

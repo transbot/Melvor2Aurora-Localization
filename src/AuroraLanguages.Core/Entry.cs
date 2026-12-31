@@ -91,9 +91,9 @@ public sealed class Entry
             tree.Root.TreeExiting -= Release;
             tree.NodeAdded -= Observe;
             tree.ProcessFrame -= Refresh;
+            plain.Configure(tree, false);
             GameTextPatches.Release(tree);
             UI.CategoryButtonCleanup.Release(tree);
-            plain.Configure(tree, false);
             languages?.Release();
             foreach (var node in tree.GetNodesInGroup(Group)) node.QueueFree();
             main = null;
