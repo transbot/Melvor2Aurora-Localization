@@ -346,11 +346,12 @@ function Update-AuroraTarget([string]$dir) {
         throw "Another loader is active ($($config.Loader)). Uninstall it with its original tools first. / 已有其他加载器，请先用原安装工具卸载。"
     }
     $hasLink = Test-AuroraJunction $link $data
+    $hasBoot = [IO.File]::Exists($boot)
     $records = @{}
     if ([IO.File]::Exists($registry)) {
         $records = Read-AuroraRegistry $registry
         if ($config.Loader -cne $AuroraAssembly -or !(Get-AuroraOwnedBlock $config).Success -or
-            !$hasLink -or ![IO.File]::Exists($boot) -or (Get-AuroraDigest $boot) -ne $records[$AuroraAssembly]) {
+            ($hasBoot -and (Get-AuroraDigest $boot) -cne $records[$AuroraAssembly])) {
             throw 'Aurora startup files changed. No changes made. / 检测到 Aurora 启动文件有变动，操作已停止。'
         }
     } elseif ($config.Loader -or $hasLink -or [IO.File]::Exists($boot) -or
@@ -379,8 +380,11 @@ function Update-AuroraTarget([string]$dir) {
             if ($last) {
                 Remove-AuroraOverride $config
                 foreach ($file in @($registry, $boot, $runtime, $deps)) { [IO.File]::Delete($file) }
-                [IO.Directory]::Delete($link)
+                if ($hasLink) { [IO.Directory]::Delete($link) }
             } else { Write-AuroraRegistry $registry $records }
+        }
+        if (!$last -and (!$hasBoot -or !$hasLink -or ![IO.File]::Exists($runtime) -or ![IO.File]::Exists($deps))) {
+            Write-Warning 'Reinstall a remaining module to restore shared files. / 请重新安装保留的模块以修复启动文件。'
         }
         if ([IO.Directory]::Exists($mod) -and ![IO.Directory]::GetFileSystemEntries($mod).Length) { [IO.Directory]::Delete($mod) }
         Write-Host "[OK] $ModuleId uninstalled / 卸载完成 '$dir'."
@@ -408,7 +412,11 @@ function Update-AuroraTarget([string]$dir) {
     if ($bootName.Name -cne $AuroraAssembly -or $bootName.Version.Major -ne 1) {
         throw 'Incorrect Aurora runtime. / Aurora 启动组件版本不匹配。'
     }
-    if ($hasLink) {
+    # A missing DLL has no trustworthy version. Restore only its recorded build.
+    if (!$hasBoot -and $records.Count -gt 0 -and $records[$AuroraAssembly] -cne $bootHash) {
+        throw 'Use the original runtime package or uninstall the modules first. / 请用原版启动组件修复，或先卸载已登记的模块。'
+    }
+    if ($hasBoot) {
         $installed = [Reflection.AssemblyName]::GetAssemblyName($boot)
         if ($installed.Name -cne $AuroraAssembly -or $installed.Version.Major -ne 1) {
             throw 'Unsupported Aurora runtime. / 不支持此 Aurora 启动组件版本。'

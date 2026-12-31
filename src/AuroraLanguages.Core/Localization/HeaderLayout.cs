@@ -10,8 +10,14 @@ internal static class HeaderLayout
     {
         if (header.HasMeta("aurora_header_fit")) return;
         header.SetMeta("aurora_header_fit", true);
-        if (header.IsNodeReady()) Bind(header);
-        else header.Ready += () => Bind(header);
+        void Ready() => Bind(header);
+        if (header.IsNodeReady()) Ready();
+        else header.Ready += Ready;
+        GameTextPatches.OnRelease(header, () =>
+        {
+            header.Ready -= Ready;
+            header.RemoveMeta("aurora_header_fit");
+        });
     }
 
     private static void Bind(Control header)
@@ -29,11 +35,14 @@ internal static class HeaderLayout
         Vector2 original = middle.CustomMinimumSize;
         float originalBottom = panel.OffsetBottom;
         int gap = grid.GetThemeConstant("h_separation");
+        bool active = true;
+        var grow = panel.GrowHorizontal;
+        bool hadGap = grid.HasThemeConstantOverride("h_separation");
         bool pending = false;
         void Fit()
         {
             pending = false;
-            if (!GodotObject.IsInstanceValid(header) || !header.IsInsideTree() ||
+            if (!active || !GodotObject.IsInstanceValid(header) || !header.IsInsideTree() ||
                 !GodotObject.IsInstanceValid(panel) || !GodotObject.IsInstanceValid(grid) ||
                 !GodotObject.IsInstanceValid(middle) || header.Size.X < 1) return;
             float width = header.Size.X;
@@ -60,6 +69,26 @@ internal static class HeaderLayout
         header.Resized += Schedule;
         panel.MinimumSizeChanged += Schedule;
         header.VisibilityChanged += Schedule;
+        GameTextPatches.OnRelease(header, () =>
+        {
+            active = false;
+            header.Resized -= Schedule;
+            header.VisibilityChanged -= Schedule;
+            if (GodotObject.IsInstanceValid(panel))
+            {
+                panel.MinimumSizeChanged -= Schedule;
+                panel.Scale = Vector2.One;
+                panel.OffsetBottom = originalBottom;
+                panel.GrowHorizontal = grow;
+            }
+            if (GodotObject.IsInstanceValid(teaser)) teaser!.Visible = true;
+            if (GodotObject.IsInstanceValid(middle)) middle.CustomMinimumSize = original;
+            if (GodotObject.IsInstanceValid(grid))
+            {
+                if (hadGap) grid.AddThemeConstantOverride("h_separation", gap);
+                else grid.RemoveThemeConstantOverride("h_separation");
+            }
+        });
         Schedule();
     }
 }

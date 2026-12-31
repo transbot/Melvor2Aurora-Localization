@@ -36,7 +36,7 @@ internal sealed class GameLanguages
         var service = new GameLanguages(config, log);
         try
         {
-            service.Load();
+            service.Load(OptionalApi.Field<IDictionary<string,string>>(typeof(Locale), "s_languageNames"));
             service.RefreshMenus(tree.Root);
             service.SyncSettings();
         }
@@ -48,7 +48,7 @@ internal sealed class GameLanguages
         return service;
     }
 
-    private void Load()
+    private void Load(IDictionary<string,string>? names)
     {
         if (!Godot.FileAccess.FileExists(EnglishPo))
         {
@@ -57,8 +57,8 @@ internal sealed class GameLanguages
         }
         var original = TranslationServer.GetLoadedLocales().ToHashSet(StringComparer.OrdinalIgnoreCase);
         var messages = GameMessage.Parse(Godot.FileAccess.GetFileAsString(EnglishPo));
-        _names = OptionalApi.Field<IDictionary<string,string>>(typeof(Locale), "s_languageNames");
-        if (_names == null) return;
+        // A custom display name is optional. The engine can still load and select the locale.
+        _names = names is { IsReadOnly: false } ? names : null;
         var registeredTime = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         foreach (var language in Language.Supplements)
         {
@@ -77,7 +77,7 @@ internal sealed class GameLanguages
                 _owned.Add(resource);
                 _provided.Add(code);
                 Names.Register(resource);
-                if (_names.TryAdd(code, language.Name)) _addedNames.Add(code, language.Name);
+                if (_names?.TryAdd(code, language.Name) == true) _addedNames.Add(code, language.Name);
                 _log($"Locale {code} matched {count}/{messages.Count} source messages");
                 if (registeredTime.Add(prefix)) RegisterTime(language, resource);
             }
@@ -224,9 +224,14 @@ internal sealed class GameLanguages
             foreach (var (code, text) in _addedNames)
                 if (_names.TryGetValue(code, out var currentName) && currentName == text) _names.Remove(code);
         _addedNames.Clear();
-        _provided.Clear();
+        _names = null;
+        string active = TranslationServer.GetLocale();
         foreach (var resource in _owned) TranslationServer.RemoveTranslation(resource);
         _owned.Clear();
+        // Do not write UserSettings or the saved preference on shutdown or during a handover.
+        if (_provided.Contains(active) && !TranslationServer.FindTranslations(active, exact: true).Any())
+            TranslationServer.SetLocale(Locale.DefaultLocale);
+        _provided.Clear();
         // This SmartFormat build has no public unregister. Never clear another mod's replacement.
         if (_time.Count > 0 &&
             OptionalApi.Field<IDictionary<string,TimeTextInfo>>(typeof(CommonLanguagesTimeTextInfo), "_customLanguage")

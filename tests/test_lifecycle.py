@@ -25,6 +25,30 @@ class LifecycleTests(unittest.TestCase):
         for keyword in ["_addedNames.Clear()", "_provided.Clear()", "Names.Bind(null)", "RemoveTranslation",
                         "ReferenceEquals", "OptionalApi.Invoke", "LanguageChanged -= LanguageChanged"]:
             self.assertIn(keyword,text)
+    def test_name_dictionary_is_optional_and_last_locale_falls_back(self):
+        text=(CORE/"Localization/GameLanguages.cs").read_text(encoding="utf8")
+        self.assertNotIn("if (_names == null) return;",text)
+        self.assertIn("TranslationServer.SetLocale(Locale.DefaultLocale)",text)
+        self.assertIn("TranslationServer.FindTranslations",text.split("internal void Release()",1)[1])
+        patches=(CORE/"Localization/GameTextPatches.cs").read_text(encoding="utf8")
+        self.assertIn("EraseMessage",patches)
+        self.assertIn("GetPluralMessage",patches)
+        host=(CORE/"Entry.cs").read_text(encoding="utf8")
+        self.assertLess(host.index("plain.Configure(tree, false)"),host.index("GameTextPatches.Release"))
+    def test_persistent_views_drop_owner_callbacks(self):
+        for file,signals in {
+            "GameTextPatches": ["clock.Draw","clock.TreeEntered","settings.Use24HourClockChanged",
+                                "display.MinimumSizeChanged","label.MinimumSizeChanged"],
+            "BankTabLabels": ["sort.Draw","editor.TextChanged","view.TreeEntered","row.ChildOrderChanged"],
+            "PlainPrompts": ["animation.AnimationStarted","view.TreeEntered"],
+            "HeaderLayout": ["header.Resized","panel.MinimumSizeChanged"],
+            "InventoryLayout": ["outer.Resized"]
+        }.items():
+            text=(CORE/"Localization"/(file+".cs")).read_text(encoding="utf8")
+            for signal in signals:
+                with self.subTest(file=file,signal=signal):
+                    self.assertIn(signal+" +=",text)
+                    self.assertIn(signal+" -=",text)
     def test_fixture_independence(self):
         self.assertFalse((ROOT/"tests/native.ps1").exists())
         for doc in ("README.md","README.zh-CN.md"):

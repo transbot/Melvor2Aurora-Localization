@@ -59,7 +59,6 @@ tests/check.py
 tests/fixture.ps1
 tests/install.ps1
 tests/modules.ps1
-tests/propose.py
 tests/release.py
 tests/runtime.ps1
 tests/source-files.txt
@@ -67,4 +66,3 @@ tests/test_catalogue.py
 tests/test_checkout.py
 tests/test_lifecycle.py
 tests/test_package.py
-tests/test_propose.py
