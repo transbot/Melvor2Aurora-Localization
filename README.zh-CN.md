@@ -41,14 +41,20 @@
 ### Windows 安装
 
 1. 备份存档并退出游戏。[下载 Windows 安装包](https://github.com/transbot/Melvor2Aurora-Localization/releases/latest)，选择文件名以 `win64.zip` 结尾的文件。无需另装加载器。
-2. 将整个压缩包解压到游戏目录外的独立文件夹，双击 `install.cmd`，选择要安装的游戏目录。保留解压后的文件夹，方便以后卸载。
-3. 正常启动游戏，在**设置 → 语言**中切换语言或开启**简洁提示**。
+2. 将整个压缩包解压到游戏目录外的独立文件夹。保留解压后的文件夹，方便以后卸载。
+3. 双击 `install.cmd`。安装程序会**自动查找 Steam 游戏库**中的《梅尔沃放置 2》。
+
+   - **只找到一份**：确认目录无误，直接按**回车**。
+   - **找到多份**：输入平时玩的版本（正式版或 Playtest 测试版）前面的编号，再按**回车**。不输入编号直接回车会取消操作。
+   - **没找到你玩的版本**：在 Steam 库中右键点击游戏，选择**管理 → 浏览本地文件**，复制包含 `Melvor2.exe` 的文件夹路径。若列出了其他版本，先输入 `M` 并按回车。看到输入目录的提示后，粘贴路径并按回车。
+
+4. 正常启动游戏，在**设置 → 语言**中切换语言或开启**简洁提示**。
 
 习惯用命令提示符的玩家也可以在解压目录中运行 `install.cmd "C:\Games\Melvor Idle 2"`，把示例路径换成包含 `Melvor2.exe` 的目录。
 
 ### 更新与卸载
 
-每个 Aurora 模块都自带共享启动组件。各模块分开解压，安装顺序不限。更新时，退出游戏后运行新版的 `install.cmd`。卸载本模块前，请先切回游戏内置语言，退出游戏后运行本模块的 `uninstall.cmd`。其他已登记的模块仍可使用，最后一个模块卸载时会一并移除共享启动组件。游戏用户数据目录中的 `mods/aurora_languages/settings.json` 会保留。
+每个 Aurora 模块都自带共享启动组件。各模块分开解压，安装顺序不限。更新时，退出游戏后运行新版的 `install.cmd`。卸载本模块前，请先切回游戏内置语言，退出游戏后运行本模块的 `uninstall.cmd`。卸载程序也会自动查找游戏，请确认选中当初安装的那一份。其他已登记的模块仍可使用，最后一个模块卸载时会一并移除共享启动组件。游戏用户数据目录中的 `mods/aurora_languages/settings.json` 会保留。
 
 **游戏更新后的修复。** 游戏更新后若缺少 Aurora 启动文件，请退出游戏，用当初安装的完整包重新安装。安装程序会核对登记记录，只补回与记录一致的启动 DLL。也可以直接卸载本模块。若提示其他模块仍缺少启动文件，请用保留模块的原安装包重新安装。已有文件被改动或登记记录丢失时，请保留报错信息。原版 v0.1.1 安装包不含这项修复。
 
@@ -71,14 +77,20 @@ Each pack matches 11,916 entries in game version 0.11.9-alpha.7. Official langua
 ### Install on Windows
 
 1. Back up your saves and close the game. [Download the Windows installer](https://github.com/transbot/Melvor2Aurora-Localization/releases/latest) (the file ending in `win64.zip`). No separate loader is required.
-2. Extract the entire ZIP to its own folder outside the game directory. Double-click `install.cmd` and select your game installation. Keep the extracted folder for updates and removal.
-3. Start the game normally. Open **Settings → Language** to choose a language or enable **Plain Prompts**.
+2. Extract the entire ZIP to its own folder outside the game directory. Keep the folder for removal.
+3. Double-click `install.cmd`. The installer **automatically searches your Steam libraries** for Melvor Idle 2.
+
+   - **One installation** — Check the path and press **Enter** to confirm.
+   - **Several installations** — Type the number next to the version you play (Retail or Playtest) and press **Enter**. Pressing **Enter** alone cancels.
+   - **Your game isn't listed** — In your Steam Library, right-click the game and choose **Manage → Browse local files**. Copy the path to the folder containing `Melvor2.exe`. If other installations are listed, type `M` and press **Enter** first. Paste the path at the folder prompt and press **Enter**.
+
+4. Start the game normally. Open **Settings → Language** to choose a language or enable **Plain Prompts**.
 
 Prefer Command Prompt? In the extracted folder, run `install.cmd "C:\Games\Melvor Idle 2"`, replacing the example path with the folder containing `Melvor2.exe`.
 
 ### Update or uninstall
 
-Each Aurora module includes the shared startup component. Install modules in any order, each from its own folder. To update, close the game and run the new package’s `install.cmd`. To remove this module, switch to a built-in language, exit the game and run its `uninstall.cmd`. Other registered modules keep working. The last uninstall removes the shared component. Preferences remain in `mods/aurora_languages/settings.json` under the game’s user data directory.
+Each Aurora module includes the shared startup component. Install modules in any order, each from its own folder. To update, close the game and run the new package’s `install.cmd`. To remove this module, switch to a built-in language, exit the game and run its `uninstall.cmd`. It also searches your Steam libraries. Confirm the same game installation. Other registered modules keep working. The last uninstall removes the shared component. Preferences remain in `mods/aurora_languages/settings.json` under the game’s user data directory.
 
 **Repair after a game update.** If Aurora startup files go missing after a game update, close the game and run the installer again from the same complete package. It can restore a missing startup DLL when its fingerprint matches the installation record. If you prefer to remove the module, run the uninstaller. Reinstall any remaining module if prompted. If existing files have changed or the registration is missing, keep the files and check the error before proceeding. The original v0.1.1 download predates this fix.
 
